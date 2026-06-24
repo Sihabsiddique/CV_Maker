@@ -40,8 +40,7 @@ export const ExperienceSection: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-center border-b pb-2">
-        <h2 className="text-lg font-semibold text-gray-800">4. Work Experience</h2>
+      <div className="flex justify-between items-center pb-2">
         <button
           onClick={addExperience}
           className="text-blue-600 text-xs font-semibold hover:underline cursor-pointer"

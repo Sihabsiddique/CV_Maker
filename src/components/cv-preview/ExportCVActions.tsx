@@ -6,10 +6,14 @@ import { saveAs } from 'file-saver';
 import { toast } from 'sonner';
 import { FileDown, FileText, Loader2 } from 'lucide-react';
 import { PDFExporter } from '@/exports/pdfExporter';
+import { CorporateFinancePDF } from '@/exports/CorporateFinancePDF';
+import { PolicyResearchPDF } from '@/exports/PolicyResearchPDF';
 import { generateDocx } from '@/exports/docxExporter';
+import { generateCorporateFinanceDocx } from '@/exports/CorporateFinanceDOCX';
+import { generatePolicyResearchDocx } from '@/exports/PolicyResearchDOCX';
 
 export const ExportCVActions: React.FC = () => {
-  const { cvData, appearanceSettings } = useCVStore();
+  const { cvData, appearanceSettings, activeTemplateId } = useCVStore();
   const [isExportingPDF, setIsExportingPDF] = useState(false);
   const [isExportingDOCX, setIsExportingDOCX] = useState(false);
 
@@ -17,7 +21,14 @@ export const ExportCVActions: React.FC = () => {
     if (isExportingPDF || isExportingDOCX) return;
     setIsExportingPDF(true);
     try {
-      const blob = await pdf(<PDFExporter data={cvData} settings={appearanceSettings} />).toBlob();
+      let documentComponent = <PDFExporter data={cvData} settings={appearanceSettings} />;
+      if (activeTemplateId === 'finance') {
+        documentComponent = <CorporateFinancePDF data={cvData} settings={appearanceSettings} />;
+      } else if (activeTemplateId === 'research') {
+        documentComponent = <PolicyResearchPDF data={cvData} settings={appearanceSettings} />;
+      }
+
+      const blob = await pdf(documentComponent).toBlob();
       const filename = `${(cvData.personalInfo.fullName || 'Michael_Anderson').replace(/\s+/g, '_')}_CV.pdf`;
       
       saveAs(blob, filename);
@@ -34,7 +45,15 @@ export const ExportCVActions: React.FC = () => {
     if (isExportingPDF || isExportingDOCX) return;
     setIsExportingDOCX(true);
     try {
-      const doc = generateDocx(cvData, appearanceSettings);
+      let doc;
+      if (activeTemplateId === 'finance') {
+        doc = generateCorporateFinanceDocx(cvData, appearanceSettings);
+      } else if (activeTemplateId === 'research') {
+        doc = generatePolicyResearchDocx(cvData, appearanceSettings);
+      } else {
+        doc = generateDocx(cvData, appearanceSettings);
+      }
+      
       const blob = await Packer.toBlob(doc);
       const filename = `${(cvData.personalInfo.fullName || 'Michael_Anderson').replace(/\s+/g, '_')}_CV.docx`;
       
@@ -49,7 +68,7 @@ export const ExportCVActions: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center gap-3 relative">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 relative">
       <button
         onClick={handleDownloadDOCX}
         disabled={isExportingPDF || isExportingDOCX}

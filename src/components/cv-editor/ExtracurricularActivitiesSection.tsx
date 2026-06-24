@@ -27,8 +27,7 @@ export const ExtracurricularActivitiesSection: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-center border-b pb-2">
-        <h2 className="text-lg font-semibold text-gray-800">10. Extracurricular Activities</h2>
+      <div className="flex justify-between items-center pb-2">
         <button
           onClick={addActivity}
           className="text-blue-600 text-xs font-semibold hover:underline cursor-pointer"
@@ -37,7 +36,7 @@ export const ExtracurricularActivitiesSection: React.FC = () => {
         </button>
       </div>
       {cvData.extracurricular.map((item) => (
-        <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-2 gap-2">
+        <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-2">
           <button
             onClick={() => removeActivity(item.id)}
             className="absolute top-2 right-2 text-red-500 text-xs font-semibold hover:underline cursor-pointer"

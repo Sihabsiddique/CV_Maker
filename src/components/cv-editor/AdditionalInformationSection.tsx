@@ -35,8 +35,7 @@ export const AdditionalInformationSection: React.FC = () => {
     <div className="space-y-8">
       {/* Certifications Sub-Section */}
       <div className="space-y-4">
-        <div className="flex justify-between items-center border-b pb-2">
-          <h2 className="text-lg font-semibold text-gray-800">6. Certifications / Additional Info</h2>
+        <div className="flex justify-between items-center pb-2">
           <button
             onClick={addCertification}
             className="text-blue-600 text-xs font-semibold hover:underline cursor-pointer"
@@ -64,9 +63,8 @@ export const AdditionalInformationSection: React.FC = () => {
       </div>
 
       {/* Personal Details Sub-Section */}
-      <div className="space-y-4">
-        <h2 className="text-lg font-semibold border-b pb-2 text-gray-800">8/9. Personal Details</h2>
-        <div className="grid grid-cols-2 gap-4">
+      <div className="space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1">Father&apos;s Name</label>
             <input
@@ -130,7 +128,7 @@ export const AdditionalInformationSection: React.FC = () => {
               onChange={(e) => updatePersonalInfo('religion', e.target.value)}
             />
           </div>
-          <div className="col-span-2">
+          <div className="md:col-span-2">
             <label className="block text-xs font-medium text-gray-700 mb-1">Permanent Address</label>
             <input
               type="text"

@@ -1,0 +1,89 @@
+import React from 'react';
+import { useCVStore } from '@/store/cvStore';
+
+const generateId = () => Math.random().toString(36).substr(2, 9);
+
+export const AuditEngagementsSection: React.FC = () => {
+  const { cvData, updateCVData } = useCVStore();
+
+  const addEngagement = () => {
+    updateCVData({
+      auditEngagements: [
+        ...cvData.auditEngagements,
+        { id: generateId(), client: '', industry: '', role: '', description: '' }
+      ]
+    });
+  };
+
+  const updateEngagement = (id: string, field: string, value: string) => {
+    const updated = cvData.auditEngagements.map(item =>
+      item.id === id ? { ...item, [field]: value } : item
+    );
+    updateCVData({ auditEngagements: updated });
+  };
+
+  const removeEngagement = (id: string) => {
+    updateCVData({
+      auditEngagements: cvData.auditEngagements.filter(item => item.id !== id)
+    });
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-between items-center pb-2">
+        <button
+          onClick={addEngagement}
+          className="text-blue-600 text-xs font-semibold hover:underline cursor-pointer"
+        >
+          + Add Engagement
+        </button>
+      </div>
+      {cvData.auditEngagements.map((item) => (
+        <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button
+            onClick={() => removeEngagement(item.id)}
+            className="absolute top-2 right-2 text-red-500 text-xs font-semibold hover:underline cursor-pointer"
+          >
+            Delete
+          </button>
+          
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Client Name</label>
+            <input
+              type="text"
+              className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              value={item.client}
+              onChange={(e) => updateEngagement(item.id, 'client', e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Industry</label>
+            <input
+              type="text"
+              className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              value={item.industry}
+              onChange={(e) => updateEngagement(item.id, 'industry', e.target.value)}
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-xs font-medium text-gray-700 mb-1">Role / Position</label>
+            <input
+              type="text"
+              className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              value={item.role}
+              onChange={(e) => updateEngagement(item.id, 'role', e.target.value)}
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-xs font-medium text-gray-700 mb-1">Description</label>
+            <textarea
+              className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none h-20 resize-y"
+              value={item.description}
+              onChange={(e) => updateEngagement(item.id, 'description', e.target.value)}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};

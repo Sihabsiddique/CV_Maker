@@ -58,6 +58,59 @@ export interface ProfessionalCertification {
   name: string;
 }
 
+export interface AuditEngagement {
+  id: string;
+  client: string;
+  industry: string;
+  role: string;
+  description: string;
+}
+
+export interface KeyAchievement {
+  id: string;
+  description: string;
+}
+
+export interface Training {
+  id: string;
+  name: string;
+  institution: string;
+  year: string;
+}
+
+export interface Reference {
+  id: string;
+  name: string;
+  position: string;
+  company: string;
+  contact: string;
+}
+
+export interface Publication {
+  id: string;
+  title: string;
+  authors: string;
+  journal: string;
+  year: string;
+  link?: string;
+}
+
+export interface ResearchProject {
+  id: string;
+  title: string;
+  role: string;
+  institution: string;
+  description: string;
+  year: string;
+}
+
+export interface Award {
+  id: string;
+  name: string;
+  issuer: string;
+  year: string;
+}
+
 export interface CVData {
   personalInfo: CandidateProfile; // Match store state keys for simplicity, but typed as CandidateProfile
   summary: string;
@@ -67,6 +120,15 @@ export interface CVData {
   languages: LanguageProficiency[];
   extracurricular: ExtracurricularActivity[];
   certifications: ProfessionalCertification[];
+  
+  // New fields for Finance and Research templates
+  auditEngagements: AuditEngagement[];
+  keyAchievements: KeyAchievement[];
+  training: Training[];
+  references: Reference[];
+  publications: Publication[];
+  researchProjects: ResearchProject[];
+  awards: Award[];
 }
 
 export const initialCVData: CVData = {
@@ -174,10 +236,23 @@ export const initialCVData: CVData = {
     { id: 'ext1', role: 'Executive Member', organization: 'ICT Innovation Club' },
     { id: 'ext2', role: 'Volunteer', organization: 'Digital Literacy Campaign' },
     { id: 'ext3', role: 'Mentor', organization: 'Youth Technology Program' }
-  ]
+  ],
+  auditEngagements: [],
+  keyAchievements: [],
+  training: [],
+  references: [],
+  publications: [],
+  researchProjects: [],
+  awards: []
 };
 
 export interface AppearanceSettings {
+  isLocked: boolean;
+  editorMode: 'light' | 'dark';
+  zoomLevel: number;
+  showPageBreaks: boolean;
+
+  fontFamily: string;
   candidateNameSize: number;
   candidateNameWeight: '400' | '500' | '600' | '700' | '800';
   contactInfoSize: number;
@@ -186,13 +261,29 @@ export interface AppearanceSettings {
   bodyTextSize: number;
   experienceDescriptionSize: number;
   textDarkness: number;
+
+  nameColor: string;
+  headingColor: string;
+  bodyColor: string;
+
   borderColor: string;
   borderThickness: number;
   borderOpacity: number;
   borderWidthPercent: 80 | 90 | 100;
+
+  marginTop: number;
+  marginBottom: number;
+  marginLeft: number;
+  marginRight: number;
 }
 
 export const initialAppearanceSettings: AppearanceSettings = {
+  isLocked: true,
+  editorMode: 'light',
+  zoomLevel: 100,
+  showPageBreaks: false,
+
+  fontFamily: 'Calibri, sans-serif',
   candidateNameSize: 32,
   candidateNameWeight: '700',
   contactInfoSize: 13,
@@ -201,8 +292,18 @@ export const initialAppearanceSettings: AppearanceSettings = {
   bodyTextSize: 13,
   experienceDescriptionSize: 13,
   textDarkness: 80,
+
+  nameColor: '#000000',
+  headingColor: '#000000',
+  bodyColor: '#000000',
+
   borderColor: '#000000',
   borderThickness: 1,
   borderOpacity: 100,
-  borderWidthPercent: 100
+  borderWidthPercent: 100,
+
+  marginTop: 25.4,
+  marginBottom: 25.4,
+  marginLeft: 25.4,
+  marginRight: 25.4,
 };

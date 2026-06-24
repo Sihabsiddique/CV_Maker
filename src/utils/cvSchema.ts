@@ -60,6 +60,59 @@ export const professionalCertificationSchema = z.object({
   name: z.string().min(1, "Certification name is required"),
 });
 
+export const auditEngagementSchema = z.object({
+  id: z.string(),
+  client: z.string().min(1, "Client is required"),
+  industry: z.string().optional(),
+  role: z.string().optional(),
+  description: z.string().optional(),
+});
+
+export const keyAchievementSchema = z.object({
+  id: z.string(),
+  description: z.string().min(1, "Description is required"),
+});
+
+export const trainingSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1, "Name is required"),
+  institution: z.string().optional(),
+  year: z.string().optional(),
+});
+
+export const referenceSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1, "Name is required"),
+  position: z.string().optional(),
+  company: z.string().optional(),
+  contact: z.string().optional(),
+});
+
+export const publicationSchema = z.object({
+  id: z.string(),
+  title: z.string().min(1, "Title is required"),
+  authors: z.string().optional(),
+  journal: z.string().optional(),
+  year: z.string().optional(),
+  link: z.string().optional(),
+});
+
+export const researchProjectSchema = z.object({
+  id: z.string(),
+  title: z.string().min(1, "Title is required"),
+  role: z.string().optional(),
+  institution: z.string().optional(),
+  description: z.string().optional(),
+  year: z.string().optional(),
+});
+
+export const awardSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1, "Award name is required"),
+  issuer: z.string().optional(),
+  year: z.string().optional(),
+});
+
 export const cvSchema = z.object({
   personalInfo: candidateProfileSchema,
   summary: z.string().optional(),
@@ -69,6 +122,13 @@ export const cvSchema = z.object({
   languages: z.array(languageProficiencySchema).default([]),
   extracurricular: z.array(extracurricularActivitySchema).default([]),
   certifications: z.array(professionalCertificationSchema).default([]),
+  auditEngagements: z.array(auditEngagementSchema).default([]),
+  keyAchievements: z.array(keyAchievementSchema).default([]),
+  training: z.array(trainingSchema).default([]),
+  references: z.array(referenceSchema).default([]),
+  publications: z.array(publicationSchema).default([]),
+  researchProjects: z.array(researchProjectSchema).default([]),
+  awards: z.array(awardSchema).default([]),
 });
 
 export type CVFormValues = z.infer<typeof cvSchema>;

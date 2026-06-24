@@ -12,8 +12,7 @@ export const SkillsSection: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-center border-b pb-2">
-        <h2 className="text-lg font-semibold text-gray-800">3. Skills / Competencies</h2>
+      <div className="flex justify-between items-center pb-2">
         <button
           onClick={() => append({ id: `sk_${Date.now()}`, category: '', skills: '' })}
           className="text-blue-600 text-xs font-semibold hover:underline cursor-pointer flex items-center gap-1"

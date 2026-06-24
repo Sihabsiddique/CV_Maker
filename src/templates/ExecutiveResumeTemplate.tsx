@@ -9,36 +9,40 @@ interface TemplateProps {
 export const ExecutiveResumeTemplate: React.FC<TemplateProps> = ({ data }) => {
   const { appearanceSettings } = useCVStore();
 
-  // Calculate text colors based on darkness percentage
-  const textVal = Math.round(180 * (1 - appearanceSettings.textDarkness / 100));
-  const textColor = `rgb(${textVal},${textVal},${textVal})`;
-  const headingColor = appearanceSettings.textDarkness === 100 ? '#000000' : textColor;
+  const textColor = appearanceSettings.bodyColor || '#000000';
+  const headingColor = appearanceSettings.headingColor || '#000000';
+  const nameColor = appearanceSettings.nameColor || '#000000';
 
   const nameStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.candidateNameSize}px`,
     fontWeight: appearanceSettings.candidateNameWeight as any,
-    color: headingColor,
+    color: nameColor,
+    fontFamily: appearanceSettings.fontFamily,
   };
 
   const contactStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.contactInfoSize}px`,
     color: textColor,
+    fontFamily: appearanceSettings.fontFamily,
   };
 
   const headingStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.sectionHeadingSize}px`,
     fontWeight: appearanceSettings.sectionHeadingWeight as any,
     color: headingColor,
+    fontFamily: appearanceSettings.fontFamily,
   };
 
   const bodyStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.bodyTextSize}px`,
     color: textColor,
+    fontFamily: appearanceSettings.fontFamily,
   };
 
   const experienceStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.experienceDescriptionSize}px`,
     color: textColor,
+    fontFamily: appearanceSettings.fontFamily,
   };
 
   const dividerStyles: React.CSSProperties = {
@@ -50,8 +54,16 @@ export const ExecutiveResumeTemplate: React.FC<TemplateProps> = ({ data }) => {
     marginRight: 'auto',
   };
 
+  const containerStyles: React.CSSProperties = {
+    fontFamily: appearanceSettings.fontFamily,
+    paddingTop: `${appearanceSettings.marginTop || 25.4}mm`,
+    paddingBottom: `${appearanceSettings.marginBottom || 25.4}mm`,
+    paddingLeft: `${appearanceSettings.marginLeft || 25.4}mm`,
+    paddingRight: `${appearanceSettings.marginRight || 25.4}mm`,
+  };
+
   return (
-    <div className="w-[210mm] min-h-[297mm] bg-white font-sans box-border p-[25.4mm] shadow-lg mx-auto print:shadow-none print:w-auto print:min-h-auto print:p-0">
+    <div className="w-[210mm] min-h-[297mm] bg-white box-border shadow-lg mx-auto print:shadow-none print:w-auto print:min-h-auto print:p-0 relative" style={containerStyles}>
       
       {/* Header section */}
       <div className="text-center mb-[18pt]">

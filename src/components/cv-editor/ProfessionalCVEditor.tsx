@@ -12,12 +12,28 @@ import { EducationSection } from './EducationSection';
 import { LanguagesSection } from './LanguagesSection';
 import { AdditionalInformationSection } from './AdditionalInformationSection';
 import { ExtracurricularActivitiesSection } from './ExtracurricularActivitiesSection';
+import { AuditEngagementsSection } from './AuditEngagementsSection';
+import { KeyAchievementsSection } from './KeyAchievementsSection';
+import { TrainingSection } from './TrainingSection';
+import { ReferencesSection } from './ReferencesSection';
+import { PublicationsSection } from './PublicationsSection';
+import { ResearchProjectsSection } from './ResearchProjectsSection';
+import { AwardsSection } from './AwardsSection';
 import { TemplateAppearanceControls } from '../cv-settings/TemplateAppearanceControls';
 import { ImportCVModal } from './ImportCVModal';
+import { AccordionWrapper } from './AccordionWrapper';
+import { TEMPLATES } from '@/templates/templateRegistry';
 
 export const ProfessionalCVEditor: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { cvData, updateCVData, appearanceSettings, activeTemplateId, setTemplate } = useCVStore();
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+  const [activeAccordion, setActiveAccordion] = useState<string>('profile');
+
+  const supportedSections = TEMPLATES[activeTemplateId]?.supportedSections || [];
+
+  const toggleAccordion = (id: string) => {
+    setActiveAccordion(prev => prev === id ? '' : id);
+  };
 
   // Initialize react-hook-form with Zod resolver casted to any to prevent schema assignment issues
   const methods = useForm<any>({
@@ -206,10 +222,10 @@ export const ProfessionalCVEditor: React.FC = () => {
 
   return (
     <FormProvider {...methods}>
-      <div className="w-[45%] h-full bg-white border-r border-gray-200 flex flex-col z-10 shadow-lg">
-        <div className="p-4 border-b border-gray-100 bg-white shrink-0 flex justify-between items-center">
+      <div className={`w-full h-full flex flex-col relative z-10 transition-colors duration-300 ${appearanceSettings.editorMode === 'dark' ? 'bg-gray-900 text-gray-100' : 'bg-white'}`}>
+        <div className={`p-4 border-b shrink-0 flex justify-between items-center sticky top-0 z-20 ${appearanceSettings.editorMode === 'dark' ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-100'}`}>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-gray-900">CV Architect</h1>
+            <h1 className={`text-xl font-bold tracking-tight ${appearanceSettings.editorMode === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>CV Architect</h1>
             <p className="text-xs text-gray-500 font-medium text-blue-600">ATS Structured Resume Design</p>
           </div>
           <div className="flex gap-2">
@@ -228,26 +244,114 @@ export const ProfessionalCVEditor: React.FC = () => {
           </div>
         </div>
         
-        <div className="flex-1 overflow-y-auto p-6 space-y-8 pb-32 custom-scrollbar">
-          <ProfileSection />
-          <ExecutiveSummarySection />
-          <SkillsSection />
-          <ExperienceSection />
-          <EducationSection />
-          <LanguagesSection />
-          <AdditionalInformationSection />
-          <ExtracurricularActivitiesSection />
+        <div className="flex-1 overflow-y-auto p-4 md:p-6 pb-32 custom-scrollbar">
+          {/* Template Selector */}
+          <div className={`mb-6 p-4 border rounded-lg ${appearanceSettings.editorMode === 'dark' ? 'border-gray-700 bg-gray-800' : 'border-gray-200 bg-gray-50'}`}>
+            <label className="block text-xs font-bold mb-2 opacity-80">Select Template Design</label>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {Object.values(TEMPLATES).map((template) => (
+                <button
+                  key={template.id}
+                  onClick={() => setTemplate(template.id)}
+                  className={`p-3 rounded-lg border transition-all text-left flex flex-col gap-1.5 ${
+                    activeTemplateId === template.id
+                      ? 'bg-blue-50 border-blue-600 ring-1 ring-blue-600 shadow-sm'
+                      : appearanceSettings.editorMode === 'dark'
+                        ? 'bg-gray-900 border-gray-700 hover:border-gray-500'
+                        : 'bg-white border-gray-300 hover:border-blue-300 hover:bg-gray-50'
+                  }`}
+                >
+                  <span className={`text-sm font-bold ${activeTemplateId === template.id ? 'text-blue-700' : appearanceSettings.editorMode === 'dark' ? 'text-gray-200' : 'text-gray-800'}`}>
+                    {template.name}
+                  </span>
+                  <span className={`text-[10px] leading-snug ${activeTemplateId === template.id ? 'text-blue-600/80' : appearanceSettings.editorMode === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
+                    {template.description}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {supportedSections.includes('profile') && (
+            <AccordionWrapper id="profile" title="1. Personal Information" isOpen={activeAccordion === 'profile'} onToggle={toggleAccordion}>
+              <ProfileSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('summary') && (
+            <AccordionWrapper id="summary" title="2. Professional Summary" isOpen={activeAccordion === 'summary'} onToggle={toggleAccordion}>
+              <ExecutiveSummarySection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('skills') && (
+            <AccordionWrapper id="skills" title="3. Skills / Competencies" isOpen={activeAccordion === 'skills'} onToggle={toggleAccordion}>
+              <SkillsSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('experience') && (
+            <AccordionWrapper id="experience" title="4. Work Experience" isOpen={activeAccordion === 'experience'} onToggle={toggleAccordion}>
+              <ExperienceSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('auditEngagements') && (
+            <AccordionWrapper id="audit" title="Key Audit Engagements" isOpen={activeAccordion === 'audit'} onToggle={toggleAccordion}>
+              <AuditEngagementsSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('keyAchievements') && (
+            <AccordionWrapper id="achievements" title="Key Achievements" isOpen={activeAccordion === 'achievements'} onToggle={toggleAccordion}>
+              <KeyAchievementsSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('education') && (
+            <AccordionWrapper id="education" title="5. Education & Training" isOpen={activeAccordion === 'education'} onToggle={toggleAccordion}>
+              <EducationSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('training') && (
+            <AccordionWrapper id="training" title="Professional Training" isOpen={activeAccordion === 'training'} onToggle={toggleAccordion}>
+              <TrainingSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('publications') && (
+            <AccordionWrapper id="publications" title="Publications" isOpen={activeAccordion === 'publications'} onToggle={toggleAccordion}>
+              <PublicationsSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('researchProjects') && (
+            <AccordionWrapper id="research" title="Research Projects" isOpen={activeAccordion === 'research'} onToggle={toggleAccordion}>
+              <ResearchProjectsSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('awards') && (
+            <AccordionWrapper id="awards" title="Awards & Honors" isOpen={activeAccordion === 'awards'} onToggle={toggleAccordion}>
+              <AwardsSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('languages') && (
+            <AccordionWrapper id="languages" title="6. Language Proficiency" isOpen={activeAccordion === 'languages'} onToggle={toggleAccordion}>
+              <LanguagesSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('certifications') && (
+            <AccordionWrapper id="additional" title="7. Certifications & Personal Details" isOpen={activeAccordion === 'additional'} onToggle={toggleAccordion}>
+              <AdditionalInformationSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('extracurricular') && (
+            <AccordionWrapper id="extracurricular" title="8. Extracurricular Activities" isOpen={activeAccordion === 'extracurricular'} onToggle={toggleAccordion}>
+              <ExtracurricularActivitiesSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('references') && (
+            <AccordionWrapper id="references" title="References" isOpen={activeAccordion === 'references'} onToggle={toggleAccordion}>
+              <ReferencesSection />
+            </AccordionWrapper>
+          )}
           
           {/* Style Settings Section */}
-          <details className="group border border-gray-200 bg-white rounded-lg transition-all duration-300">
-            <summary className="p-4 font-bold text-sm text-gray-800 cursor-pointer list-none flex justify-between items-center select-none bg-gray-50 rounded-t-lg group-open:border-b group-open:border-gray-200">
-              <span>🎨 Document Style Settings</span>
-              <span className="text-gray-400 group-open:rotate-180 transition-transform duration-200">▼</span>
-            </summary>
-            <div className="p-4 bg-white rounded-b-lg">
-              <TemplateAppearanceControls />
-            </div>
-          </details>
+          <AccordionWrapper id="settings" title="🎨 Document Style Settings" isOpen={activeAccordion === 'settings'} onToggle={toggleAccordion}>
+            <TemplateAppearanceControls />
+          </AccordionWrapper>
         </div>
         <ImportCVModal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} />
       </div>

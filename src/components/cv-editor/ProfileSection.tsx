@@ -7,8 +7,7 @@ export const ProfileSection: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold border-b pb-2 text-gray-800">1. Personal Information</h2>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-medium text-gray-700 mb-1">Full Name</label>
           <input
@@ -56,7 +55,7 @@ export const ProfileSection: React.FC = () => {
             {...register('personalInfo.linkedin')}
           />
         </div>
-        <div className="col-span-2">
+        <div className="md:col-span-2">
           <label className="block text-xs font-medium text-gray-700 mb-1">Address</label>
           <input
             type="text"
