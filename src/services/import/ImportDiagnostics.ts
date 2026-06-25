@@ -34,7 +34,7 @@ export function generateDiagnosticsSummary(
 
   // Map candidate values into debug listing
   const mappedFields: Array<{ name: string; value: string }> = [];
-  const addField = (name: string, val: any) => {
+  const addField = (name: string, val: unknown) => {
     if (val) {
       mappedFields.push({ name, value: String(val) });
     }

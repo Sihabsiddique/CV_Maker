@@ -13,8 +13,7 @@ import {
   AlertTriangle, 
   XCircle, 
   Plus, 
-  Trash2, 
-  FileCheck 
+  Trash2
 } from 'lucide-react';
 import { useCVStore } from '@/store/cvStore';
 import { extractTextFromPDF } from '@/services/import/pdfParser';
@@ -44,45 +43,12 @@ const ANALYSIS_STEPS = [
 export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose }) => {
   const { updateCVData } = useCVStore();
   
-  const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState<'idle' | 'analyzing' | 'report' | 'review'>('idle');
   const [currentStep, setCurrentStep] = useState(0);
   const [parsedData, setParsedData] = useState<ParsedCV | null>(null);
   const [activeTab, setActiveTab] = useState<'personal' | 'summary' | 'experience' | 'education' | 'skills' | 'others'>('personal');
   const [error, setError] = useState<string | null>(null);
-  const [rawText, setRawText] = useState<string | null>(null);
   const [diagnostics, setDiagnostics] = useState<DiagnosticsSummary | null>(null);
-  const [debugMode, setDebugMode] = useState(false);
-
-  function validateAndProcessFile(droppedFile: File) {
-    const ext = droppedFile.name.split('.').pop()?.toLowerCase();
-    if (ext !== 'pdf' && ext !== 'docx' && ext !== 'doc') {
-      setError('Unsupported file type. Please upload a PDF, DOCX, or DOC file.');
-      toast.error('Unsupported file type');
-      return;
-    }
-    setError(null);
-    setFile(droppedFile);
-    startAnalysis(droppedFile);
-  }
-
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    const droppedFile = acceptedFiles[0];
-    if (droppedFile) {
-      validateAndProcessFile(droppedFile);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop,
-    accept: {
-      'application/pdf': ['.pdf'],
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
-      'application/msword': ['.doc']
-    },
-    multiple: false
-  });
 
   async function startAnalysis(fileToProcess: File) {
     setStatus('analyzing');
@@ -114,34 +80,32 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
       await new Promise(r => setTimeout(r, 600));
       setCurrentStep(2);
 
-      // Step 2: Analyze syntax and headings
-      const sections = analyzeDocumentStructure(extractedText, fileToProcess.name);
+      // Step 2: Structure analysis
+      const structure = analyzeDocumentStructure(extractedText, fileToProcess.name);
+      console.log(`Parsing Status: Heading identification complete...`);
       
       await new Promise(r => setTimeout(r, 600));
       setCurrentStep(3);
 
-      // Step 3: Mapping & Normalization
-      const mapped = mapSmartFields(sections);
-      const normalized = normalizeCVData(mapped);
-      
-      // Calculate Diagnostics
-      const diagSummary = generateDiagnosticsSummary(sections, normalized);
+      // Step 3: Mapping fields and normalizing
+      const mappedFieldsResult = mapSmartFields(structure);
+      const normalized = normalizeCVData(mappedFieldsResult);
+      const diagSummary = generateDiagnosticsSummary(structure, mappedFieldsResult);
       
       await new Promise(r => setTimeout(r, 600));
       
-      setRawText(extractedText);
       setParsedData(normalized);
       setDiagnostics(diagSummary);
       setStatus('report');
-      setDebugMode(false); // Reset debug mode on new upload
       
       console.log(`Parsing Status: Complete`);
       console.log("Extraction Result: Successfully parsed CV into structured data.", normalized);
       console.groupEnd();
       
       toast.success("CV parsed successfully. Please review the mapped data.");
-    } catch (err: any) {
-      const msg = err?.message || 'Failed to analyze the CV. Please try again.';
+    } catch (err: unknown) {
+      const errorObj = err as Error;
+      const msg = errorObj?.message || 'Failed to analyze the CV. Please try again.';
       console.error(`Parsing Status: Error`);
       console.error("Extraction Result: Failed to parse CV.", err);
       console.groupEnd();
@@ -149,9 +113,37 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
       setError(msg);
       toast.error(msg);
       setStatus('idle');
-      setFile(null);
     }
   }
+
+  function validateAndProcessFile(droppedFile: File) {
+    const ext = droppedFile.name.split('.').pop()?.toLowerCase();
+    if (ext !== 'pdf' && ext !== 'docx' && ext !== 'doc') {
+      setError('Unsupported file type. Please upload a PDF, DOCX, or DOC file.');
+      toast.error('Unsupported file type');
+      return;
+    }
+    setError(null);
+    startAnalysis(droppedFile);
+  }
+
+  const onDrop = useCallback((acceptedFiles: File[]) => {
+    const droppedFile = acceptedFiles[0];
+    if (droppedFile) {
+      validateAndProcessFile(droppedFile);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: {
+      'application/pdf': ['.pdf'],
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
+      'application/msword': ['.doc']
+    },
+    multiple: false
+  });
 
   if (!isOpen) return null;
 
@@ -175,13 +167,13 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
     });
   };
 
-  const handleExperienceChange = (index: number, key: string, value: any) => {
+  const handleExperienceChange = (index: number, key: string, value: unknown) => {
     if (!parsedData) return;
     const updated = [...parsedData.experience];
     updated[index] = {
       ...updated[index],
       [key]: value
-    };
+    } as unknown as typeof updated[number];
     setParsedData({
       ...parsedData,
       experience: updated
@@ -217,13 +209,13 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
     });
   };
 
-  const handleEducationChange = (index: number, key: string, value: any) => {
+  const handleEducationChange = (index: number, key: string, value: unknown) => {
     if (!parsedData) return;
     const updated = [...parsedData.education];
     updated[index] = {
       ...updated[index],
       [key]: value
-    };
+    } as unknown as typeof updated[number];
     setParsedData({
       ...parsedData,
       education: updated
@@ -294,14 +286,14 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
 
   const handleOthersItemChange = (section: 'languages' | 'certifications' | 'extracurricular', index: number, key: string, value: string) => {
     if (!parsedData) return;
-    const updated = [...parsedData[section]] as any[];
+    const updated = [...parsedData[section]] as unknown as Array<{ id: string; [key: string]: string | undefined }>;
     updated[index] = {
       ...updated[index],
       [key]: value
     };
     setParsedData({
       ...parsedData,
-      [section]: updated
+      [section]: updated as unknown as ParsedCV[typeof section]
     });
   };
 
@@ -348,18 +340,15 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
   };
 
   const handleCancel = () => {
-    setFile(null);
     setParsedData(null);
-    setRawText(null);
     setDiagnostics(null);
     setStatus('idle');
-    setDebugMode(false);
     onClose();
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) handleCancel(); }}>
-      <DialogContent className="w-full md:w-[95vw] md:max-w-6xl h-[90vh] max-h-[90vh] flex flex-col p-0 bg-white md:rounded-xl border border-gray-200 shadow-2xl !mt-0 !mb-0 md:!my-8 data-[state=open]:duration-300">
+      <DialogContent className="w-full md:w-[95vw] md:max-w-6xl max-h-[90vh] flex flex-col p-0 bg-white md:rounded-xl border border-gray-200 shadow-2xl data-[state=open]:duration-300">
         <DialogTitle className="sr-only">Import Existing CV</DialogTitle>
         
         {/* Modal Header */}
@@ -587,7 +576,7 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
                       <div className="font-bold uppercase mb-1">Unmapped Text Snippets:</div>
                       {diagnostics.unmappedBlocks.map((blk, idx) => (
                         <div key={idx} className="bg-amber-50/30 p-2 border border-amber-100 rounded italic text-left line-clamp-2">
-                          "{blk}"
+                          &quot;{blk}&quot;
                         </div>
                       ))}
                     </div>
@@ -1101,7 +1090,7 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
 
         {/* Modal Footer (Sticky) */}
         {status === 'report' && (
-          <div className="flex-none h-[80px] bg-white border-t border-gray-200 px-4 sm:px-6 z-10 flex flex-row justify-between items-center gap-3">
+          <div className="flex-none h-[80px] bg-white border-t border-gray-200 px-4 sm:px-6 z-10 flex flex-row justify-between items-center gap-3 sticky bottom-0">
             <button
               onClick={handleCancel}
               className="w-1/2 sm:w-auto px-6 py-2.5 border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-sm font-bold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
@@ -1118,7 +1107,7 @@ export const ImportCVModal: React.FC<ImportCVModalProps> = ({ isOpen, onClose })
         )}
 
         {status === 'review' && (
-          <div className="flex-none h-[80px] bg-white border-t border-gray-200 px-4 sm:px-6 z-10 flex flex-row justify-between items-center gap-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+          <div className="flex-none h-[80px] bg-white border-t border-gray-200 px-4 sm:px-6 z-10 flex flex-row justify-between items-center gap-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] sticky bottom-0">
             <button
               onClick={() => setStatus('report')}
               className="w-1/2 sm:w-auto px-6 py-2.5 border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-sm font-bold rounded-lg shadow-sm transition active:scale-95 cursor-pointer"
