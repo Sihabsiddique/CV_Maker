@@ -224,23 +224,25 @@ export const ProfessionalCVEditor: React.FC = () => {
   return (
     <FormProvider {...methods}>
       <div className={`w-full h-full flex flex-col relative z-10 transition-colors duration-300 ${appearanceSettings.editorMode === 'dark' ? 'bg-gray-900 text-gray-100' : 'bg-white'}`}>
-        <div className={`p-4 border-b shrink-0 flex justify-between items-center sticky top-0 z-20 ${appearanceSettings.editorMode === 'dark' ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-100'}`}>
-          <div>
-            <h1 className={`text-xl font-bold tracking-tight ${appearanceSettings.editorMode === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>CV Architect</h1>
+        <div className={`p-4 md:p-4 lg:p-6 border-b shrink-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-3 sticky top-0 z-20 ${appearanceSettings.editorMode === 'dark' ? 'bg-gray-900 border-gray-700' : 'bg-white border-gray-100'}`}>
+          <div className="w-full md:w-auto">
+            <h1 className={`text-xl lg:text-2xl font-bold tracking-tight ${appearanceSettings.editorMode === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>CV Architect</h1>
             <p className="text-xs text-gray-500 font-medium text-blue-600">ATS Structured Resume Design</p>
           </div>
-          <div className="flex gap-2">
+          <div className="w-full md:w-auto grid grid-cols-2 md:flex md:flex-row gap-3 md:gap-2">
             <button
               onClick={() => setIsImportModalOpen(true)}
-              className="px-3.5 py-2 bg-white hover:bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg shadow-sm border border-gray-300 hover:border-gray-400 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
+              className="w-full md:w-auto h-[48px] md:h-auto px-4 md:px-3.5 py-3 md:py-2 bg-white hover:bg-gray-50 text-gray-700 text-sm md:text-xs font-bold rounded-[12px] md:rounded-lg shadow-sm border border-gray-300 hover:border-gray-400 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 min-h-[44px]"
             >
-              <FolderOpen className="w-4 h-4 text-gray-500" /> Import Existing CV
+              <FolderOpen className="w-4 h-4 text-gray-500 shrink-0" /> 
+              <span>Import Existing CV</span>
             </button>
             <button
               onClick={handleGenerateDemoCV}
-              className="px-3.5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-1.5"
+              className="w-full md:w-auto h-[48px] md:h-auto px-4 md:px-3.5 py-3 md:py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm md:text-xs font-bold rounded-[12px] md:rounded-lg shadow-sm hover:shadow-md transition-all duration-300 transform active:scale-95 cursor-pointer flex items-center justify-center gap-2 min-h-[44px]"
             >
-              <Sparkles className="w-4 h-4 text-white animate-pulse" /> Generate Demo CV
+              <Sparkles className="w-4 h-4 text-white animate-pulse shrink-0" /> 
+              <span>Generate Demo CV</span>
             </button>
           </div>
         </div>

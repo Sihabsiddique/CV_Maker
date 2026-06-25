@@ -17,6 +17,21 @@ export default function CVEditorPage() {
     return () => cancelAnimationFrame(handle);
   }, []);
 
+  // Lock background body scroll when mobile preview drawer is active
+  useEffect(() => {
+    if (isMobilePreviewOpen) {
+      document.body.style.overflow = 'hidden';
+      document.body.style.height = '100dvh';
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.height = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.height = '';
+    };
+  }, [isMobilePreviewOpen]);
+
   if (!mounted) return null;
 
   return (
@@ -56,12 +71,25 @@ export default function CVEditorPage() {
       {/* Mobile Full Screen Preview Drawer/Modal */}
       {isMobilePreviewOpen && (
         <div className="md:hidden fixed inset-0 z-[100] bg-white flex flex-col animate-in slide-in-from-bottom-full duration-300">
-           <div className="h-14 border-b flex justify-between items-center px-4 shrink-0 bg-gray-50 shadow-sm z-20">
-             <span className="font-bold tracking-tight text-gray-800">Live Preview</span>
-             <button onClick={() => setIsMobilePreviewOpen(false)} className="px-4 py-1.5 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-md font-semibold text-xs transition-colors">Close</button>
+           {/* Sticky Header */}
+           <div className="h-14 border-b flex justify-between items-center px-4 shrink-0 bg-white shadow-sm z-20 sticky top-0">
+             <span className="font-bold text-base tracking-tight text-gray-900">Preview</span>
+             <button 
+               onClick={() => setIsMobilePreviewOpen(false)} 
+               className="min-h-[44px] px-4 py-2 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-800 rounded-[12px] font-bold text-sm transition active:scale-95 cursor-pointer flex items-center justify-center"
+             >
+               Close
+             </button>
            </div>
-           <div className="flex-1 overflow-auto bg-[#e5e7eb] relative">
-              <CVPreview />
+           
+           {/* Scrollable PDF Preview Container */}
+           <div className="flex-1 overflow-hidden relative">
+              <CVPreview isMobileDrawer={true} />
+           </div>
+
+           {/* Sticky Footer */}
+           <div className="flex-none bg-white border-t border-gray-200 p-4 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] sticky bottom-0">
+             <ExportCVActions />
            </div>
         </div>
       )}

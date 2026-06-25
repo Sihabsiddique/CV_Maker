@@ -68,11 +68,11 @@ export const ExportCVActions: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 relative">
+    <div className="flex flex-row items-center gap-3 w-full sm:w-auto justify-stretch sm:justify-start relative">
       <button
         onClick={handleDownloadDOCX}
         disabled={isExportingPDF || isExportingDOCX}
-        className={`px-4 py-1.5 bg-white border border-gray-300 text-gray-700 text-xs font-semibold rounded shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5 ${
+        className={`flex-1 sm:flex-initial h-[48px] sm:h-auto px-4 py-3 sm:py-1.5 bg-white border border-gray-300 text-gray-700 text-sm sm:text-xs font-bold rounded-[12px] sm:rounded shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[44px] ${
           isExportingDOCX ? 'opacity-70 cursor-not-allowed' : 'hover:bg-gray-50 active:scale-95 cursor-pointer'
         }`}
       >
@@ -92,7 +92,7 @@ export const ExportCVActions: React.FC = () => {
       <button
         onClick={handleDownloadPDF}
         disabled={isExportingPDF || isExportingDOCX}
-        className={`px-4 py-1.5 bg-black text-white text-xs font-semibold rounded shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5 ${
+        className={`flex-1 sm:flex-initial h-[48px] sm:h-auto px-4 py-3 sm:py-1.5 bg-black text-white text-sm sm:text-xs font-bold rounded-[12px] sm:rounded shadow-sm transition-all duration-200 flex items-center justify-center gap-1.5 min-h-[44px] ${
           isExportingPDF ? 'opacity-70 cursor-not-allowed' : 'hover:bg-gray-800 active:scale-95 cursor-pointer'
         }`}
       >
