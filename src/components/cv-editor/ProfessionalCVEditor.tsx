@@ -58,6 +58,7 @@ export const ProfessionalCVEditor: React.FC = () => {
   // Real-time synchronization to Zustand store for instant Live HTML Preview updating
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
+    /* eslint-disable-next-line react-hooks/incompatible-library */
     const subscription = watch((value) => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
