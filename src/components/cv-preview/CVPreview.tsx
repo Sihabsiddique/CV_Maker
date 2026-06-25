@@ -87,30 +87,26 @@ export const CVPreview: React.FC<CVPreviewProps> = ({ isMobileDrawer = false }) 
       <div 
         ref={containerRef}
         onTouchEnd={handleTouchEnd}
-        className={`flex-1 p-4 md:p-8 flex justify-center items-start custom-scrollbar bg-[#e5e7eb] ${
-          isMobileDrawer 
-            ? `overflow-y-auto ${isZoomed ? 'overflow-x-auto' : 'overflow-x-hidden'}`
-            : 'overflow-auto'
-        }`}
+        className={`flex-1 p-4 md:p-8 flex justify-start items-start custom-scrollbar bg-[#e5e7eb] overflow-x-auto overflow-y-auto w-full`}
       >
         <div 
           style={{ 
             height: templateHeight > 0 ? `${wrapperHeight}px` : 'auto', 
-            width: isMobileDrawer && !isZoomed ? '100%' : '794px', 
+            width: `${794 * computedScale}px`, 
             overflow: 'hidden', 
             display: 'flex', 
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             minHeight: '297mm'
           }}
-          className="transition-all duration-300 ease-out"
+          className="mx-auto transition-all duration-300 ease-out shrink-0 relative"
         >
           <div 
             ref={templateRef}
-            className="origin-top shadow-xl bg-white relative shrink-0"
+            className="origin-top-left shadow-xl bg-white relative shrink-0"
             style={{ 
               width: '794px',
               transform: `scale(${computedScale})`, 
-              transformOrigin: 'top center',
+              transformOrigin: 'top left',
             }}
           >
             {appearanceSettings.showPageBreaks && (
