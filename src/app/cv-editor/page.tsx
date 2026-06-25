@@ -11,7 +11,10 @@ export default function CVEditorPage() {
   const [isMobilePreviewOpen, setIsMobilePreviewOpen] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const handle = requestAnimationFrame(() => {
+      setMounted(true);
+    });
+    return () => cancelAnimationFrame(handle);
   }, []);
 
   if (!mounted) return null;
