@@ -114,6 +114,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
             </View>
           </View>
           {data.profilePhoto && (
+            /* eslint-disable-next-line jsx-a11y/alt-text */
             <Image src={data.profilePhoto.cropped} style={styles.photo} />
           )}
         </View>
