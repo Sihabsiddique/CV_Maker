@@ -1,4 +1,4 @@
-import { Document, Paragraph, TextRun, BorderStyle, AlignmentType, WidthType, Table, TableRow, TableCell } from 'docx';
+import { Document, Paragraph, TextRun, BorderStyle, AlignmentType, WidthType, Table, TableRow, TableCell, ImageRun } from 'docx';
 import { CVData, AppearanceSettings } from '@/types/cv.types';
 
 const getBorderHexColor = (colorHex: string, opacity: number): string => {
@@ -50,27 +50,55 @@ export const generatePolicyResearchDocx = (data: CVData, settings: AppearanceSet
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const children: any[] = [];
 
-  // Header: Name
-  children.push(new Paragraph({
-    children: [new TextRun({ text: data.personalInfo.fullName || 'First Name Last Name', bold: boldName, size: sizeName, font: FONT, color: COLOR_HEADING })],
-    spacing: { after: 60 }
+  // Header: Name and Photo
+  const headerCells = [];
+  
+  const contactLines = [
+    new Paragraph({ children: [new TextRun({ text: data.personalInfo.fullName || 'First Name Last Name', bold: boldName, size: sizeName, font: FONT, color: COLOR_HEADING })], spacing: { after: 60 } }),
+    new Paragraph({ children: [new TextRun({ text: data.personalInfo.address || '', size: sizeContact, font: FONT, color: COLOR_TEXT })], spacing: { after: 40 } })
+  ];
+
+  if (data.personalInfo.linkedin) {
+    contactLines.push(new Paragraph({ children: [new TextRun({ text: `${data.personalInfo.email} | ${data.personalInfo.phone}`, size: sizeContact, font: FONT, color: COLOR_TEXT })], spacing: { after: 40 } }));
+    contactLines.push(new Paragraph({ children: [new TextRun({ text: data.personalInfo.linkedin, size: sizeContact, font: FONT, color: COLOR_TEXT })], spacing: { after: 120 } }));
+  } else {
+    contactLines.push(new Paragraph({ children: [new TextRun({ text: `${data.personalInfo.email} | ${data.personalInfo.phone}`, size: sizeContact, font: FONT, color: COLOR_TEXT })], spacing: { after: 120 } }));
+  }
+
+  headerCells.push(new TableCell({ 
+    children: contactLines,
+    borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } } 
   }));
 
-  // Contact Info
-  children.push(new Paragraph({
-    children: [new TextRun({ text: data.personalInfo.address || '', size: sizeContact, font: FONT, color: COLOR_TEXT })],
-    spacing: { after: 40 }
-  }));
-  children.push(new Paragraph({
-    children: [new TextRun({ text: `${data.personalInfo.email} | ${data.personalInfo.phone}`, size: sizeContact, font: FONT, color: COLOR_TEXT })],
-    spacing: { after: 40 }
-  }));
-  if (data.personalInfo.linkedin) {
-    children.push(new Paragraph({
-      children: [new TextRun({ text: data.personalInfo.linkedin, size: sizeContact, font: FONT, color: COLOR_TEXT })],
-      spacing: { after: 120 }
-    }));
+  if (data.profilePhoto) {
+    try {
+      const base64Parts = data.profilePhoto.cropped.split(',');
+      const mime = base64Parts[0].match(/:(.*?);/)?.[1] || 'image/png';
+      const type = mime.includes('png') ? 'png' : 'jpg';
+      const base64Data = base64Parts[1];
+      const uint8Array = Uint8Array.from(atob(base64Data), c => c.charCodeAt(0));
+      headerCells.push(new TableCell({
+        children: [new Paragraph({
+          alignment: AlignmentType.RIGHT,
+          children: [new ImageRun({
+            data: uint8Array,
+            type: type as 'png' | 'jpg',
+            transformation: { width: 100, height: 100 }
+          })]
+        })],
+        borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } }
+      }));
+    } catch (e) {
+      console.error('Error attaching photo to DOCX', e);
+    }
   }
+
+  children.push(new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE }, insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE } },
+    rows: [new TableRow({ children: headerCells })]
+  }));
+
 
   // Profile
   if (data.summary) {

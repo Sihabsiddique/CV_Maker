@@ -108,7 +108,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.name, { fontWeight: settings.candidateNameWeight as any }]}>
+          <Text style={[styles.name, { fontWeight: parseInt(settings.candidateNameWeight) }]}>
             {data.personalInfo.fullName || 'First Name Last Name'}
           </Text>
           <View style={styles.divider} />
@@ -129,7 +129,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Skills */}
         {data.skills.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Skills</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Skills</Text>
             <View style={styles.divider} />
             {data.skills.map((skill) => (
               <View key={skill.id} style={styles.bulletItem}>
@@ -145,7 +145,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Work Experience */}
         {data.experience.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Work Experience</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Work Experience</Text>
             <View style={styles.divider} />
             {data.experience.map((exp) => (
               <View key={exp.id} style={styles.itemBlock} wrap={false}>
@@ -173,7 +173,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Education */}
         {data.education.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Education and Training</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Education and Training</Text>
             <View style={styles.divider} />
             {data.education.map((edu) => (
               <View key={edu.id} style={{ marginBottom: 8 }}>
@@ -193,7 +193,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Language */}
         {data.languages.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Language Proficiency</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Language Proficiency</Text>
             <View style={styles.divider} />
             {data.languages.map((lang) => (
               <View key={lang.id} style={styles.bulletItem}>
@@ -209,7 +209,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Extracurricular */}
         {data.extracurricular.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Extracurricular Activities:</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Extracurricular Activities:</Text>
             <View style={styles.divider} />
             {data.extracurricular.map((item) => (
               <View key={item.id} style={styles.bulletItem}>
@@ -224,7 +224,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
 
         {/* Personal Info */}
         <View style={styles.section} wrap={false}>
-          <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Personal Information</Text>
+          <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Personal Information</Text>
           <View style={styles.divider} />
           {data.personalInfo.fatherName && (
             <View style={styles.grid}><Text style={styles.gridLabel}>{"Father's Name"}</Text><Text style={styles.gridValue}>: {data.personalInfo.fatherName}</Text></View>
@@ -255,7 +255,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Certifications */}
         {data.certifications.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Additional Information</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Additional Information</Text>
             <View style={styles.divider} />
             <View style={styles.bulletItem}>
               <Text style={styles.bulletPoint}>•</Text>

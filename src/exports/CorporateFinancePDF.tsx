@@ -103,7 +103,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.name, { fontWeight: settings.candidateNameWeight as any }]}>
+          <Text style={[styles.name, { fontWeight: parseInt(settings.candidateNameWeight) }]}>
             {data.personalInfo.fullName || 'First Name Last Name'}
           </Text>
           <View style={styles.contact}>
@@ -117,7 +117,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Profile */}
         {data.summary && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Professional Profile</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Profile</Text>
             <View style={styles.divider} />
             <Text style={styles.summary}>{data.summary}</Text>
           </View>
@@ -126,7 +126,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Core Competencies */}
         {data.skills.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Core Competencies</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Core Competencies</Text>
             <View style={styles.divider} />
             <View style={styles.grid}>
               {data.skills.map((skill) => (
@@ -141,7 +141,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Key Achievements */}
         {data.keyAchievements && data.keyAchievements.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Key Professional Achievements</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Key Professional Achievements</Text>
             <View style={styles.divider} />
             {data.keyAchievements.map((ach) => (
               <View key={ach.id} style={styles.bulletItem}>
@@ -155,7 +155,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Work Experience */}
         {data.experience.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Professional Experience</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Experience</Text>
             <View style={styles.divider} />
             {data.experience.map((exp) => (
               <View key={exp.id} style={{ marginBottom: 12 }} wrap={false}>
@@ -186,7 +186,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Key Audit Engagements */}
         {data.auditEngagements && data.auditEngagements.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Key Audit & Financial Engagements</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Key Audit & Financial Engagements</Text>
             <View style={styles.divider} />
             {data.auditEngagements.map((audit) => (
               <View key={audit.id} style={{ marginBottom: 8 }} wrap={false}>
@@ -201,7 +201,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Education */}
         {data.education.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Education</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Education</Text>
             <View style={styles.divider} />
             {data.education.map((edu) => (
               <View key={edu.id} style={{ marginBottom: 8 }}>
@@ -221,7 +221,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Professional Training */}
         {data.training && data.training.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Professional Training & Certifications</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Training & Certifications</Text>
             <View style={styles.divider} />
             {data.training.map((train) => (
               <View key={train.id} style={styles.bulletItem}>
@@ -239,7 +239,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* References */}
         {data.references && data.references.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>References</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>References</Text>
             <View style={styles.divider} />
             <View style={styles.grid}>
               {data.references.map((ref) => (

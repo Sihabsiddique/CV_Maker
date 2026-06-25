@@ -1,5 +1,5 @@
 import React from 'react';
-import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
 import { CVData, AppearanceSettings } from '@/types/cv.types';
 
 interface PDFProps {
@@ -21,7 +21,13 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
       lineHeight: 1.5,
     },
     header: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
       marginBottom: 20,
+    },
+    headerText: {
+      flex: 1,
     },
     name: {
       fontSize: settings.candidateNameSize,
@@ -33,6 +39,13 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
       fontSize: settings.contactInfoSize,
       color: textColor,
     },
+    photo: {
+      width: 100,
+      height: 100,
+      objectFit: 'cover',
+      marginLeft: 20,
+    },
+    // ... rest of existing styles
     section: {
       marginBottom: 16,
     },
@@ -90,20 +103,25 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.name, { fontWeight: settings.candidateNameWeight as any }]}>
-            {data.personalInfo.fullName || 'First Name Last Name'}
-          </Text>
-          <View style={styles.contact}>
-            <Text>{data.personalInfo.address}</Text>
-            <Text>{data.personalInfo.email} | {data.personalInfo.phone}</Text>
-            {data.personalInfo.linkedin && <Text>{data.personalInfo.linkedin}</Text>}
+          <View style={styles.headerText}>
+            <Text style={[styles.name, { fontWeight: parseInt(settings.candidateNameWeight) }]}>
+              {data.personalInfo.fullName || 'First Name Last Name'}
+            </Text>
+            <View style={styles.contact}>
+              <Text>{data.personalInfo.address}</Text>
+              <Text>{data.personalInfo.email} | {data.personalInfo.phone}</Text>
+              {data.personalInfo.linkedin && <Text>{data.personalInfo.linkedin}</Text>}
+            </View>
           </View>
+          {data.profilePhoto && (
+            <Image src={data.profilePhoto.cropped} style={styles.photo} />
+          )}
         </View>
 
         {/* Profile */}
         {data.summary && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Profile</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Profile</Text>
             <Text style={styles.summary}>{data.summary}</Text>
           </View>
         )}
@@ -111,7 +129,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Education */}
         {data.education.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Education</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Education</Text>
             {data.education.map((edu) => (
               <View key={edu.id} style={{ marginBottom: 8 }} wrap={false}>
                 <View style={styles.row}>
@@ -128,7 +146,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Research Experience */}
         {data.researchProjects && data.researchProjects.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Research Experience</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Research Experience</Text>
             {data.researchProjects.map((proj) => (
               <View key={proj.id} style={{ marginBottom: 12 }} wrap={false}>
                 <View style={styles.row}>
@@ -145,14 +163,14 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Publications */}
         {data.publications && data.publications.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Selected Publications</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Selected Publications</Text>
             {data.publications.map((pub, idx) => (
               <View key={pub.id} style={styles.bulletItem} wrap={false}>
                 <Text style={styles.bulletPoint}>{idx + 1}.</Text>
                 <Text style={{ flex: 1 }}>
                   {pub.authors ? `${pub.authors} ` : ''}
                   {pub.year ? `(${pub.year}). ` : ''}
-                  <Text style={styles.bold}>"{pub.title}"</Text>
+                  <Text style={styles.bold}>&quot;{pub.title}&quot;</Text>
                   {pub.journal ? ` In ${pub.journal}.` : ''}
                   {pub.link ? ` ${pub.link}` : ''}
                 </Text>
@@ -164,7 +182,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Professional Experience */}
         {data.experience.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Professional Experience</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Experience</Text>
             {data.experience.map((exp) => (
               <View key={exp.id} style={{ marginBottom: 12 }} wrap={false}>
                 <View style={styles.row}>
@@ -196,7 +214,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Awards & Honors */}
         {data.awards && data.awards.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Awards & Honors</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Awards & Honors</Text>
             {data.awards.map((award) => (
               <View key={award.id} style={styles.bulletItem}>
                 <Text style={styles.bulletPoint}>•</Text>
@@ -211,7 +229,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Core Competencies */}
         {data.skills.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Core Competencies</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Core Competencies</Text>
             <View style={styles.grid}>
               {data.skills.map((skill) => (
                 <View key={skill.id} style={styles.gridCol}>
@@ -225,7 +243,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Languages */}
         {data.languages.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Languages</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Languages</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
               {data.languages.map((lang, idx) => (
                 <Text key={lang.id}>
@@ -239,7 +257,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Certifications */}
         {data.certifications.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>Certifications</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Certifications</Text>
             {data.certifications.map((cert) => (
               <View key={cert.id} style={styles.bulletItem}>
                 <Text style={styles.bulletPoint}>•</Text>
@@ -252,7 +270,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* References */}
         {data.references && data.references.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: settings.sectionHeadingWeight as any }]}>References</Text>
+            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>References</Text>
             <View style={styles.grid}>
               {data.references.map((ref) => (
                 <View key={ref.id} style={styles.gridCol}>
