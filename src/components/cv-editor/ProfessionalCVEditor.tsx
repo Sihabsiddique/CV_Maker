@@ -23,6 +23,7 @@ import { TemplateAppearanceControls } from '../cv-settings/TemplateAppearanceCon
 import { ImportCVModal } from './ImportCVModal';
 import { AccordionWrapper } from './AccordionWrapper';
 import { TEMPLATES } from '@/templates/templateRegistry';
+import { ProfilePhotoUpload } from '../profile-photo/ProfilePhotoUpload';
 
 export const ProfessionalCVEditor: React.FC = () => {
   const { cvData, updateCVData, appearanceSettings, activeTemplateId, setTemplate } = useCVStore();
@@ -35,10 +36,10 @@ export const ProfessionalCVEditor: React.FC = () => {
     setActiveAccordion(prev => prev === id ? '' : id);
   };
 
-  // Initialize react-hook-form with Zod resolver casted to any to prevent schema assignment issues
-  const methods = useForm<any>({
-    resolver: zodResolver(cvSchema) as any,
-    defaultValues: cvData,
+  // Initialize react-hook-form with Zod resolver
+  const methods = useForm<import('@/utils/cvSchema').CVFormValues>({
+    resolver: zodResolver(cvSchema) as unknown as import('react-hook-form').Resolver<import('@/utils/cvSchema').CVFormValues>,
+    defaultValues: cvData as unknown as import('@/utils/cvSchema').CVFormValues,
     mode: 'onChange',
   });
 
@@ -60,7 +61,7 @@ export const ProfessionalCVEditor: React.FC = () => {
     const subscription = watch((value) => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
-        updateCVData(value as any);
+        updateCVData(value as Partial<import('@/types/cv.types').CVData>);
       }, 500);
     });
     return () => {
@@ -253,7 +254,7 @@ export const ProfessionalCVEditor: React.FC = () => {
                 <button
                   key={template.id}
                   onClick={() => setTemplate(template.id)}
-                  className={`p-3 rounded-lg border transition-all text-left flex flex-col gap-1.5 ${
+                  className={`p-3 rounded-lg border transition-all text-center flex items-center justify-center ${
                     activeTemplateId === template.id
                       ? 'bg-blue-50 border-blue-600 ring-1 ring-blue-600 shadow-sm'
                       : appearanceSettings.editorMode === 'dark'
@@ -264,9 +265,6 @@ export const ProfessionalCVEditor: React.FC = () => {
                   <span className={`text-sm font-bold ${activeTemplateId === template.id ? 'text-blue-700' : appearanceSettings.editorMode === 'dark' ? 'text-gray-200' : 'text-gray-800'}`}>
                     {template.name}
                   </span>
-                  <span className={`text-[10px] leading-snug ${activeTemplateId === template.id ? 'text-blue-600/80' : appearanceSettings.editorMode === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
-                    {template.description}
-                  </span>
                 </button>
               ))}
             </div>
@@ -275,6 +273,11 @@ export const ProfessionalCVEditor: React.FC = () => {
           {supportedSections.includes('profile') && (
             <AccordionWrapper id="profile" title="1. Personal Information" isOpen={activeAccordion === 'profile'} onToggle={toggleAccordion}>
               <ProfileSection />
+            </AccordionWrapper>
+          )}
+          {supportedSections.includes('profilePhoto') && (
+            <AccordionWrapper id="profilePhoto" title="Profile Photo" isOpen={activeAccordion === 'profilePhoto'} onToggle={toggleAccordion}>
+              <ProfilePhotoUpload />
             </AccordionWrapper>
           )}
           {supportedSections.includes('summary') && (
