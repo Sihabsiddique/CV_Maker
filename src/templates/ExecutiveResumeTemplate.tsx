@@ -15,7 +15,7 @@ export const ExecutiveResumeTemplate: React.FC<TemplateProps> = ({ data }) => {
 
   const nameStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.candidateNameSize}px`,
-    fontWeight: appearanceSettings.candidateNameWeight as any,
+    fontWeight: appearanceSettings.candidateNameWeight as React.CSSProperties['fontWeight'],
     color: nameColor,
     fontFamily: appearanceSettings.fontFamily,
   };
@@ -28,7 +28,7 @@ export const ExecutiveResumeTemplate: React.FC<TemplateProps> = ({ data }) => {
 
   const headingStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.sectionHeadingSize}px`,
-    fontWeight: appearanceSettings.sectionHeadingWeight as any,
+    fontWeight: appearanceSettings.sectionHeadingWeight as React.CSSProperties['fontWeight'],
     color: headingColor,
     fontFamily: appearanceSettings.fontFamily,
   };

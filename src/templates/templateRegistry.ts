@@ -1,15 +1,13 @@
 export interface TemplateDefinition {
   id: string;
   name: string;
-  description: string;
   supportedSections: string[];
 }
 
 export const TEMPLATES: Record<string, TemplateDefinition> = {
   executive: {
     id: 'executive',
-    name: '🏛️ Public Sector Executive',
-    description: 'Designed for Government Officials, Project Managers, ICT Professionals, Development Sector Professionals, and Public Sector Leaders.',
+    name: 'Executive',
     supportedSections: [
       'profile',
       'summary',
@@ -24,8 +22,7 @@ export const TEMPLATES: Record<string, TemplateDefinition> = {
   },
   finance: {
     id: 'finance',
-    name: '💼 Finance & Advisory Professional',
-    description: 'Designed for Chartered Accountants, Finance Managers, Auditors, Tax Professionals, Advisory Consultants, and Corporate Finance Professionals.',
+    name: 'Prestige',
     supportedSections: [
       'profile',
       'summary',
@@ -40,9 +37,9 @@ export const TEMPLATES: Record<string, TemplateDefinition> = {
   },
   research: {
     id: 'research',
-    name: '🌐 Policy, Research & Innovation',
-    description: 'Designed for Policy Analysts, Researchers, Consultants, Academics, Think Tank Professionals, UN Experts, and Digital Transformation Specialists.',
+    name: 'Horizon',
     supportedSections: [
+      'profilePhoto',
       'profile',
       'summary', // Profile
       'skills', // Core Competencies

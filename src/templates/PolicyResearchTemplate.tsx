@@ -1,6 +1,7 @@
 import React from 'react';
 import { CVData } from '@/types/cv.types';
 import { useCVStore } from '@/store/cvStore';
+import Image from 'next/image';
 
 interface TemplateProps {
   data: CVData;
@@ -15,7 +16,7 @@ export const PolicyResearchTemplate: React.FC<TemplateProps> = ({ data }) => {
 
   const nameStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.candidateNameSize}px`,
-    fontWeight: appearanceSettings.candidateNameWeight as any,
+    fontWeight: appearanceSettings.candidateNameWeight as React.CSSProperties['fontWeight'],
     color: nameColor,
     fontFamily: appearanceSettings.fontFamily,
   };
@@ -28,7 +29,7 @@ export const PolicyResearchTemplate: React.FC<TemplateProps> = ({ data }) => {
 
   const headingStyles: React.CSSProperties = {
     fontSize: `${appearanceSettings.sectionHeadingSize}px`,
-    fontWeight: appearanceSettings.sectionHeadingWeight as any,
+    fontWeight: appearanceSettings.sectionHeadingWeight as React.CSSProperties['fontWeight'],
     color: headingColor,
     fontFamily: appearanceSettings.fontFamily,
     borderBottomWidth: `${appearanceSettings.borderThickness}px`,
@@ -61,14 +62,38 @@ export const PolicyResearchTemplate: React.FC<TemplateProps> = ({ data }) => {
     <div className="w-[210mm] min-h-[297mm] bg-white box-border shadow-lg mx-auto print:shadow-none print:w-auto print:min-h-auto print:p-0 relative" style={containerStyles}>
       
       {/* Header section (Left-aligned or center based on preference, using left-aligned for research academic style) */}
-      <div className="mb-[20pt]">
-        <h1 style={nameStyles} className="mb-[4pt] leading-tight">
-          {data.personalInfo.fullName || 'First Name Last Name'}
-        </h1>
-        <div style={contactStyles} className="leading-relaxed">
-          <div>{data.personalInfo.address}</div>
-          <div>{data.personalInfo.email} | {data.personalInfo.phone}</div>
-          {data.personalInfo.linkedin && <div>{data.personalInfo.linkedin}</div>}
+      <div className="mb-[20pt] flex flex-col-reverse sm:flex-row justify-between items-start gap-6">
+        <div>
+          <h1 style={nameStyles} className="mb-[4pt] leading-tight">
+            {data.personalInfo.fullName || 'First Name Last Name'}
+          </h1>
+          <div style={contactStyles} className="leading-relaxed">
+            <div>{data.personalInfo.address}</div>
+            <div>{data.personalInfo.email} | {data.personalInfo.phone}</div>
+            {data.personalInfo.linkedin && <div>{data.personalInfo.linkedin}</div>}
+          </div>
+        </div>
+        
+        {/* Profile Photo */}
+        <div className="shrink-0 relative">
+          {data.profilePhoto ? (
+            <Image 
+              src={data.profilePhoto.cropped} 
+              alt="Profile" 
+              width={100}
+              height={100}
+              className="w-[100px] h-[100px] object-cover"
+              style={{ width: '100px', height: '100px', objectFit: 'cover' }}
+              unoptimized
+            />
+          ) : (
+            <div 
+              className="w-[100px] h-[100px] border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 text-xs bg-gray-50 print:hidden"
+              style={{ width: '100px', height: '100px' }}
+            >
+              Photo
+            </div>
+          )}
         </div>
       </div>
 
