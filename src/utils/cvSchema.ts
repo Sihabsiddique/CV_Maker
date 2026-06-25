@@ -129,6 +129,11 @@ export const cvSchema = z.object({
   publications: z.array(publicationSchema).default([]),
   researchProjects: z.array(researchProjectSchema).default([]),
   awards: z.array(awardSchema).default([]),
+  profilePhoto: z.object({
+    original: z.string(),
+    cropped: z.string(),
+    previewUrl: z.string(),
+  }).nullable().optional(),
 });
 
 export type CVFormValues = z.infer<typeof cvSchema>;

@@ -1,9 +1,10 @@
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
+import { CVData } from '@/types/cv.types';
 
 export const ProfileSection: React.FC = () => {
-  const { register, formState: { errors } } = useFormContext<any>();
-  const personalErrors = errors.personalInfo as any;
+  const { register, formState: { errors } } = useFormContext<CVData>();
+  const personalErrors = errors.personalInfo;
 
   return (
     <div className="space-y-4">

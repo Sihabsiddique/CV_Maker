@@ -1,3 +1,9 @@
+export interface ProfilePhoto {
+  original: string;
+  cropped: string;
+  previewUrl: string;
+}
+
 export interface CandidateProfile {
   fullName: string;
   address: string;
@@ -129,6 +135,7 @@ export interface CVData {
   publications: Publication[];
   researchProjects: ResearchProject[];
   awards: Award[];
+  profilePhoto?: ProfilePhoto | null;
 }
 
 export const initialCVData: CVData = {
@@ -243,7 +250,8 @@ export const initialCVData: CVData = {
   references: [],
   publications: [],
   researchProjects: [],
-  awards: []
+  awards: [],
+  profilePhoto: null
 };
 
 export interface AppearanceSettings {
