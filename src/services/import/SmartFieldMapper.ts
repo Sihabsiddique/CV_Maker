@@ -6,10 +6,10 @@
  */
 
 import { AnalyzedSections } from './DocumentStructureAnalyzer';
-import { CVData } from '@/types/cv.types';
+import { ResumeData } from '@/types/cv.types';
 import { calculateConfidence } from './ConfidenceScorer';
 
-export interface ParsedCV extends CVData {
+export interface ParsedCV extends ResumeData {
   detectedType: string;
   overallConfidence: number;
   confidenceScores: Record<string, number>;
@@ -40,7 +40,7 @@ export function mapSmartFields(sections: AnalyzedSections): ParsedCV {
   const summary = sections.summary.join(' ').trim();
 
   // 3. Map Skills
-  const skills: CVData['skills'] = [];
+  const skills: ResumeData['skills'] = [];
   let skillIdCounter = 1;
   sections.skills.forEach(line => {
     const cleanLine = line.replace(/^[•\-\*\s]+/, '').trim();
@@ -63,9 +63,9 @@ export function mapSmartFields(sections: AnalyzedSections): ParsedCV {
   });
 
   // 4. Map Work Experience
-  const experience: CVData['experience'] = [];
+  const experience: ResumeData['experience'] = [];
   const expLines = sections.experience;
-  let currentJob: CVData['experience'][0] | null = null;
+  let currentJob: ResumeData['experience'][0] | null = null;
   let jobCounter = 1;
 
   for (let i = 0; i < expLines.length; i++) {
@@ -185,9 +185,9 @@ export function mapSmartFields(sections: AnalyzedSections): ParsedCV {
   });
 
   // 5. Map Education
-  const education: CVData['education'] = [];
+  const education: ResumeData['education'] = [];
   const eduLines = sections.education;
-  let currentEdu: CVData['education'][0] | null = null;
+  let currentEdu: ResumeData['education'][0] | null = null;
   let eduCounter = 1;
 
   for (let i = 0; i < eduLines.length; i++) {
@@ -278,7 +278,7 @@ export function mapSmartFields(sections: AnalyzedSections): ParsedCV {
   });
 
   // 6. Map Languages
-  const languages: CVData['languages'] = [];
+  const languages: ResumeData['languages'] = [];
   let langCounter = 1;
   sections.languages.forEach(line => {
     const clean = line.replace(/^[•\-\*\s]+/, '').trim();
@@ -313,7 +313,7 @@ export function mapSmartFields(sections: AnalyzedSections): ParsedCV {
   });
 
   // 7. Map Certifications
-  const certifications: CVData['certifications'] = [];
+  const certifications: ResumeData['certifications'] = [];
   let certCounter = 1;
   sections.certifications.forEach(line => {
     const clean = line.replace(/^[•\-\*\s]+/, '').trim();
@@ -326,7 +326,7 @@ export function mapSmartFields(sections: AnalyzedSections): ParsedCV {
   });
 
   // 8. Map Extracurricular Activities
-  const extracurricular: CVData['extracurricular'] = [];
+  const extracurricular: ResumeData['extracurricular'] = [];
   let extraCounter = 1;
   sections.activities.forEach(line => {
     const clean = line.replace(/^[•\-\*\s]+/, '').trim();

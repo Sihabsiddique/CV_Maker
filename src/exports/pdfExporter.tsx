@@ -1,94 +1,95 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
-import { CVData, AppearanceSettings } from '@/types/cv.types';
+import { ResumeData, AppearanceSettings } from '@/types/cv.types';
+import { getResumeTheme } from '@/styles/resumeTheme';
 
 interface PDFProps {
-  data: CVData;
+  data: ResumeData;
   settings: AppearanceSettings;
 }
 
 export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
-  // Calculate text colors based on darkness percentage
-  const textVal = Math.round(180 * (1 - settings.textDarkness / 100));
-  const textColor = `rgb(${textVal},${textVal},${textVal})`;
-  const headingColor = settings.textDarkness === 100 ? '#000000' : textColor;
+  const theme = getResumeTheme(settings, 'executive');
 
-  // Compile styles dynamically inside the render loop
   const styles = StyleSheet.create({
     page: {
-      padding: '25.4mm', // Exactly 1 inch
-      fontFamily: 'Helvetica',
-      fontSize: settings.bodyTextSize,
-      color: textColor,
-      lineHeight: 1.4,
+      paddingTop: theme.page.paddingTop,
+      paddingBottom: theme.page.paddingBottom,
+      paddingLeft: theme.page.paddingLeft,
+      paddingRight: theme.page.paddingRight,
+      fontFamily: theme.typography.fontFamily,
+      fontSize: theme.typography.bodyTextSize,
+      color: theme.colors.bodyColor,
+      lineHeight: theme.typography.lineHeight,
     },
     header: {
       textAlign: 'center',
-      marginBottom: 18,
+      marginBottom: theme.spacing.headerMarginBottom,
     },
     name: {
-      fontSize: settings.candidateNameSize,
-      fontFamily: 'Helvetica-Bold',
-      color: headingColor,
+      fontSize: theme.typography.candidateNameSize,
+      fontFamily: theme.typography.isCandidateNameBold ? theme.typography.fontFamilyBold : theme.typography.fontFamily,
+      color: theme.colors.nameColor,
       marginBottom: 4,
     },
     contact: {
-      fontSize: settings.contactInfoSize,
-      color: textColor,
+      fontSize: theme.typography.contactInfoSize,
+      color: theme.colors.bodyColor,
       textAlign: 'center',
     },
     divider: {
-      borderBottomWidth: settings.borderThickness,
-      borderBottomColor: settings.borderColor,
-      opacity: settings.borderOpacity / 100,
-      width: `${settings.borderWidthPercent}%`,
+      borderBottomWidth: theme.borders.thickness,
+      borderBottomStyle: 'solid',
+      borderBottomColor: theme.colors.borderColor,
+      opacity: theme.borders.opacity,
+      width: theme.borders.widthPercent,
       alignSelf: 'center',
-      marginTop: 8,
-      marginBottom: 8,
+      marginTop: theme.spacing.dividerMarginTop,
+      marginBottom: theme.spacing.dividerMarginBottom,
     },
     section: {
-      marginBottom: 12,
+      marginBottom: theme.spacing.sectionMarginBottom,
     },
     sectionTitle: {
-      fontSize: settings.sectionHeadingSize,
-      fontFamily: 'Helvetica-Bold',
+      fontSize: theme.typography.sectionHeadingSize,
+      fontFamily: theme.typography.isSectionHeadingBold ? theme.typography.fontFamilyBold : theme.typography.fontFamily,
       textTransform: 'uppercase',
-      color: headingColor,
+      color: theme.colors.headingColor,
       marginBottom: 1,
     },
     summary: {
-      fontSize: settings.bodyTextSize,
+      fontSize: theme.typography.bodyTextSize,
       textAlign: 'justify',
-      marginBottom: 12,
-      color: textColor,
+      marginBottom: theme.spacing.sectionMarginBottom,
+      color: theme.colors.bodyColor,
     },
     row: {
       flexDirection: 'row',
       justifyContent: 'space-between',
     },
     bold: {
-      fontFamily: 'Helvetica-Bold',
+      fontFamily: theme.typography.fontFamilyBold,
     },
     itemBlock: {
-      marginBottom: 12,
+      marginBottom: theme.spacing.itemBlockMarginBottom,
     },
     bulletItem: {
       flexDirection: 'row',
-      marginBottom: 2,
-      paddingLeft: 18,
+      marginBottom: theme.spacing.bulletItemMarginBottom,
+      paddingLeft: theme.spacing.bulletPaddingLeft,
     },
     bulletPoint: {
-      width: 10,
+      width: theme.spacing.bulletPointWidth,
     },
     bulletText: {
       flex: 1,
-      fontSize: settings.bodyTextSize,
-      color: textColor,
+      fontSize: theme.typography.bodyTextSize,
+      color: theme.colors.bodyColor,
     },
     experienceBulletText: {
       flex: 1,
-      fontSize: settings.experienceDescriptionSize,
-      color: textColor,
+      fontSize: theme.typography.experienceDescriptionSize,
+      color: theme.colors.bodyColor,
     },
     grid: {
       flexDirection: 'row',
@@ -108,7 +109,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.name, { fontWeight: parseInt(settings.candidateNameWeight) }]}>
+          <Text style={styles.name}>
             {data.personalInfo.fullName || 'First Name Last Name'}
           </Text>
           <View style={styles.divider} />
@@ -129,7 +130,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Skills */}
         {data.skills.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Skills</Text>
+            <Text style={styles.sectionTitle}>Skills</Text>
             <View style={styles.divider} />
             {data.skills.map((skill) => (
               <View key={skill.id} style={styles.bulletItem}>
@@ -145,7 +146,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Work Experience */}
         {data.experience.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Work Experience</Text>
+            <Text style={styles.sectionTitle}>Work Experience</Text>
             <View style={styles.divider} />
             {data.experience.map((exp) => (
               <View key={exp.id} style={styles.itemBlock} wrap={false}>
@@ -155,7 +156,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
                 </View>
                 {exp.company && <Text style={{ marginBottom: 4 }}>{exp.company}</Text>}
                 {exp.responsibilities && exp.responsibilities.length > 0 && (
-                  <Text style={{ textAlign: 'justify', marginBottom: 4, fontSize: settings.experienceDescriptionSize }}>
+                  <Text style={{ textAlign: 'justify', marginBottom: 4, fontSize: theme.typography.experienceDescriptionSize }}>
                     {exp.responsibilities.join(' ')}
                   </Text>
                 )}
@@ -173,7 +174,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Education */}
         {data.education.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Education and Training</Text>
+            <Text style={styles.sectionTitle}>Education and Training</Text>
             <View style={styles.divider} />
             {data.education.map((edu) => (
               <View key={edu.id} style={{ marginBottom: 8 }}>
@@ -193,7 +194,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Language */}
         {data.languages.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Language Proficiency</Text>
+            <Text style={styles.sectionTitle}>Language Proficiency</Text>
             <View style={styles.divider} />
             {data.languages.map((lang) => (
               <View key={lang.id} style={styles.bulletItem}>
@@ -209,7 +210,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Extracurricular */}
         {data.extracurricular.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Extracurricular Activities:</Text>
+            <Text style={styles.sectionTitle}>Extracurricular Activities:</Text>
             <View style={styles.divider} />
             {data.extracurricular.map((item) => (
               <View key={item.id} style={styles.bulletItem}>
@@ -224,7 +225,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
 
         {/* Personal Info */}
         <View style={styles.section} wrap={false}>
-          <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Personal Information</Text>
+          <Text style={styles.sectionTitle}>Personal Information</Text>
           <View style={styles.divider} />
           {data.personalInfo.fatherName && (
             <View style={styles.grid}><Text style={styles.gridLabel}>{"Father's Name"}</Text><Text style={styles.gridValue}>: {data.personalInfo.fatherName}</Text></View>
@@ -255,7 +256,7 @@ export const PDFExporter: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Certifications */}
         {data.certifications.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Additional Information</Text>
+            <Text style={styles.sectionTitle}>Additional Information</Text>
             <View style={styles.divider} />
             <View style={styles.bulletItem}>
               <Text style={styles.bulletPoint}>•</Text>

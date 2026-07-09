@@ -5,7 +5,7 @@
  */
 
 import { ParsedCV } from './SmartFieldMapper';
-import { CVData } from '@/types/cv.types';
+import { ResumeData } from '@/types/cv.types';
 
 export function calculateConfidence(parsedData: Omit<ParsedCV, 'overallConfidence' | 'confidenceScores' | 'fieldsFound' | 'fieldsMissing' | 'warnings'>): Pick<ParsedCV, 'overallConfidence' | 'confidenceScores' | 'fieldsFound' | 'fieldsMissing' | 'warnings'> {
   const fieldsFound: string[] = [];
@@ -57,7 +57,7 @@ export function calculateConfidence(parsedData: Omit<ParsedCV, 'overallConfidenc
 
   if (experience.length > 0) {
     fieldsFound.push(`${experience.length} Work Experience items`);
-    const hasFallback = experience.some((j: CVData['experience'][0]) => j.company.includes('Company') || j.jobTitle.includes('Officer'));
+    const hasFallback = experience.some((j: ResumeData['experience'][0]) => j.company.includes('Company') || j.jobTitle.includes('Officer'));
     confidenceScores['Experience'] = hasFallback ? 70 : 95;
     if (hasFallback) warnings.push('Some job entries look generic or details are incomplete.');
   } else {
@@ -68,7 +68,7 @@ export function calculateConfidence(parsedData: Omit<ParsedCV, 'overallConfidenc
 
   if (education.length > 0) {
     fieldsFound.push(`${education.length} Education items`);
-    const hasFallback = education.some((e: CVData['education'][0]) => e.institution.includes('Institution'));
+    const hasFallback = education.some((e: ResumeData['education'][0]) => e.institution.includes('Institution'));
     confidenceScores['Education'] = hasFallback ? 75 : 94;
   } else {
     fieldsMissing.push('Education');

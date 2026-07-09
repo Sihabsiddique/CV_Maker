@@ -4,12 +4,12 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const ExperienceSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addExperience = () => {
     updateCVData({
       experience: [
-        ...cvData.experience,
+        ...ResumeData.experience,
         {
           id: generateId(),
           jobTitle: '',
@@ -26,7 +26,7 @@ export const ExperienceSection: React.FC = () => {
   };
 
   const updateExperience = (id: string, field: string, value: string | boolean | string[]) => {
-    const updated = cvData.experience.map(item =>
+    const updated = ResumeData.experience.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ experience: updated });
@@ -34,7 +34,7 @@ export const ExperienceSection: React.FC = () => {
 
   const removeExperience = (id: string) => {
     updateCVData({
-      experience: cvData.experience.filter(item => item.id !== id)
+      experience: ResumeData.experience.filter(item => item.id !== id)
     });
   };
 
@@ -48,7 +48,7 @@ export const ExperienceSection: React.FC = () => {
           + Add Experience
         </button>
       </div>
-      {cvData.experience.map((item) => (
+      {ResumeData.experience.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative space-y-3">
           <button
             onClick={() => removeExperience(item.id)}

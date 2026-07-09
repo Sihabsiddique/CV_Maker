@@ -4,19 +4,19 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const AuditEngagementsSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addEngagement = () => {
     updateCVData({
       auditEngagements: [
-        ...cvData.auditEngagements,
+        ...ResumeData.auditEngagements,
         { id: generateId(), client: '', industry: '', role: '', description: '' }
       ]
     });
   };
 
   const updateEngagement = (id: string, field: string, value: string) => {
-    const updated = cvData.auditEngagements.map(item =>
+    const updated = ResumeData.auditEngagements.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ auditEngagements: updated });
@@ -24,7 +24,7 @@ export const AuditEngagementsSection: React.FC = () => {
 
   const removeEngagement = (id: string) => {
     updateCVData({
-      auditEngagements: cvData.auditEngagements.filter(item => item.id !== id)
+      auditEngagements: ResumeData.auditEngagements.filter(item => item.id !== id)
     });
   };
 
@@ -38,7 +38,7 @@ export const AuditEngagementsSection: React.FC = () => {
           + Add Engagement
         </button>
       </div>
-      {cvData.auditEngagements.map((item) => (
+      {ResumeData.auditEngagements.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => removeEngagement(item.id)}

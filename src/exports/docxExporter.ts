@@ -1,5 +1,5 @@
 import { Document, Paragraph, TextRun, BorderStyle, AlignmentType, WidthType, Table, TableRow, TableCell } from 'docx';
-import { CVData, AppearanceSettings } from '@/types/cv.types';
+import { ResumeData, AppearanceSettings } from '@/types/cv.types';
 
 // Helper to blend color hex with white background for opacity simulation
 const getBorderHexColor = (colorHex: string, opacity: number): string => {
@@ -25,10 +25,10 @@ const getTextHexColor = (darkness: number): string => {
   return `${hex}${hex}${hex}`;
 };
 
-export const generateDocx = (data: CVData, settings: AppearanceSettings): Document => {
+export const generateDocx = (data: ResumeData, settings: AppearanceSettings): Document => {
   const FONT = 'Arial'; 
-  const COLOR_TEXT = getTextHexColor(settings.textDarkness);
-  const COLOR_HEADING = settings.textDarkness === 100 ? '000000' : COLOR_TEXT;
+  const COLOR_TEXT = settings.bodyColor ? settings.bodyColor.replace('#', '') : getTextHexColor(settings.textDarkness);
+  const COLOR_HEADING = settings.headingColor ? settings.headingColor.replace('#', '') : (settings.textDarkness === 100 ? '000000' : COLOR_TEXT);
 
   // Font Sizes mapped to docx half-points
   const sizeName = Math.round(settings.candidateNameSize * 1.5);

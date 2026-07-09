@@ -5,15 +5,11 @@ import { Packer } from 'docx';
 import { saveAs } from 'file-saver';
 import { toast } from 'sonner';
 import { FileDown, FileText, Loader2 } from 'lucide-react';
-import { PDFExporter } from '@/exports/pdfExporter';
-import { CorporateFinancePDF } from '@/exports/CorporateFinancePDF';
-import { PolicyResearchPDF } from '@/exports/PolicyResearchPDF';
-import { generateDocx } from '@/exports/docxExporter';
-import { generateCorporateFinanceDocx } from '@/exports/CorporateFinanceDOCX';
-import { generatePolicyResearchDocx } from '@/exports/PolicyResearchDOCX';
+import { getTemplateDefinition } from '@/templates/templateRegistry';
+import { mergeResumeData } from '@/components/cv-settings/TemplatePreviewProvider';
 
 export const ExportCVActions: React.FC = () => {
-  const { cvData, appearanceSettings, activeTemplateId } = useCVStore();
+  const { ResumeData, appearanceSettings, activeTemplateId } = useCVStore();
   const [isExportingPDF, setIsExportingPDF] = useState(false);
   const [isExportingDOCX, setIsExportingDOCX] = useState(false);
 
@@ -21,15 +17,13 @@ export const ExportCVActions: React.FC = () => {
     if (isExportingPDF || isExportingDOCX) return;
     setIsExportingPDF(true);
     try {
-      let documentComponent = <PDFExporter data={cvData} settings={appearanceSettings} />;
-      if (activeTemplateId === 'finance') {
-        documentComponent = <CorporateFinancePDF data={cvData} settings={appearanceSettings} />;
-      } else if (activeTemplateId === 'research') {
-        documentComponent = <PolicyResearchPDF data={cvData} settings={appearanceSettings} />;
-      }
+      const mergedData = mergeResumeData(ResumeData);
+      const template = getTemplateDefinition(activeTemplateId);
+      const PDFTemplate = template.PDFTemplate;
+      const documentComponent = <PDFTemplate data={mergedData} appearanceSettings={appearanceSettings} theme={template.metadata.theme} />;
 
       const blob = await pdf(documentComponent).toBlob();
-      const filename = `${(cvData.personalInfo.fullName || 'Michael_Anderson').replace(/\s+/g, '_')}_CV.pdf`;
+      const filename = `${(mergedData.personalInfo.fullName || 'Michael_Anderson').replace(/\s+/g, '_')}_CV.pdf`;
       
       saveAs(blob, filename);
       toast.success("PDF downloaded successfully");
@@ -45,17 +39,12 @@ export const ExportCVActions: React.FC = () => {
     if (isExportingPDF || isExportingDOCX) return;
     setIsExportingDOCX(true);
     try {
-      let doc;
-      if (activeTemplateId === 'finance') {
-        doc = generateCorporateFinanceDocx(cvData, appearanceSettings);
-      } else if (activeTemplateId === 'research') {
-        doc = generatePolicyResearchDocx(cvData, appearanceSettings);
-      } else {
-        doc = generateDocx(cvData, appearanceSettings);
-      }
+      const mergedData = mergeResumeData(ResumeData);
+      const template = getTemplateDefinition(activeTemplateId);
+      const doc = template.generateDocx(mergedData, appearanceSettings);
       
       const blob = await Packer.toBlob(doc);
-      const filename = `${(cvData.personalInfo.fullName || 'Michael_Anderson').replace(/\s+/g, '_')}_CV.docx`;
+      const filename = `${(mergedData.personalInfo.fullName || 'Michael_Anderson').replace(/\s+/g, '_')}_CV.docx`;
       
       saveAs(blob, filename);
       toast.success("DOCX downloaded successfully");
@@ -111,3 +100,4 @@ export const ExportCVActions: React.FC = () => {
     </div>
   );
 };
+

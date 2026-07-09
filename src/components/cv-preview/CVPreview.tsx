@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useCVStore } from '@/store/cvStore';
-import { ExecutiveResumeTemplate } from '@/templates/ExecutiveResumeTemplate';
-import { CorporateFinanceTemplate } from '@/templates/CorporateFinanceTemplate';
-import { PolicyResearchTemplate } from '@/templates/PolicyResearchTemplate';
+import { TemplateRenderer } from '@/templates/TemplateRenderer';
 import { ExportCVActions } from './ExportCVActions';
 
 interface CVPreviewProps {
@@ -10,7 +8,7 @@ interface CVPreviewProps {
 }
 
 export const CVPreview: React.FC<CVPreviewProps> = ({ isMobileDrawer = false }) => {
-  const { cvData, appearanceSettings, activeTemplateId } = useCVStore();
+  const { ResumeData, appearanceSettings, activeTemplateId } = useCVStore();
   const [containerWidth, setContainerWidth] = useState(0);
   const [templateHeight, setTemplateHeight] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -41,7 +39,7 @@ export const CVPreview: React.FC<CVPreviewProps> = ({ isMobileDrawer = false }) 
     resizeObserver.observe(templateRef.current);
     setTemplateHeight(templateRef.current.scrollHeight);
     return () => resizeObserver.disconnect();
-  }, [cvData, activeTemplateId]);
+  }, [ResumeData, activeTemplateId]);
 
   // Touch handler to detect double taps for zooming in/out on mobile viewports
   const lastTapRef = useRef(0);
@@ -97,6 +95,7 @@ export const CVPreview: React.FC<CVPreviewProps> = ({ isMobileDrawer = false }) 
             display: 'flex', 
             justifyContent: 'flex-start',
             minHeight: '297mm'
+
           }}
           className="mx-auto transition-all duration-300 ease-out shrink-0 relative"
         >
@@ -104,24 +103,30 @@ export const CVPreview: React.FC<CVPreviewProps> = ({ isMobileDrawer = false }) 
             ref={templateRef}
             className="origin-top-left shadow-xl bg-white relative shrink-0"
             style={{ 
-              width: '794px',
+              width: '210mm',
+              minHeight: '297mm',
               transform: `scale(${computedScale})`, 
               transformOrigin: 'top left',
             }}
           >
             {appearanceSettings.showPageBreaks && (
               <div className="absolute inset-0 pointer-events-none z-50">
-                <div className="w-full border-t-2 border-red-500 border-dashed absolute" style={{ top: '1123px' }}><span className="absolute -top-5 right-2 text-xs font-bold text-red-500 bg-white px-1">Page 2</span></div>
-                <div className="w-full border-t-2 border-red-500 border-dashed absolute" style={{ top: '2246px' }}><span className="absolute -top-5 right-2 text-xs font-bold text-red-500 bg-white px-1">Page 3</span></div>
-                <div className="w-full border-t-2 border-red-500 border-dashed absolute" style={{ top: '3369px' }}><span className="absolute -top-5 right-2 text-xs font-bold text-red-500 bg-white px-1">Page 4</span></div>
+                <div className="w-full border-t-2 border-red-500 border-dashed absolute" style={{ top: '297mm' }}><span className="absolute -top-5 right-2 text-xs font-bold text-red-500 bg-white px-1">Page 2</span></div>
+                <div className="w-full border-t-2 border-red-500 border-dashed absolute" style={{ top: '594mm' }}><span className="absolute -top-5 right-2 text-xs font-bold text-red-500 bg-white px-1">Page 3</span></div>
+                <div className="w-full border-t-2 border-red-500 border-dashed absolute" style={{ top: '891mm' }}><span className="absolute -top-5 right-2 text-xs font-bold text-red-500 bg-white px-1">Page 4</span></div>
               </div>
             )}
-            {activeTemplateId === 'executive' && <ExecutiveResumeTemplate data={cvData} />}
-            {activeTemplateId === 'finance' && <CorporateFinanceTemplate data={cvData} />}
-            {activeTemplateId === 'research' && <PolicyResearchTemplate data={cvData} />}
+            <TemplateRenderer
+              templateId={activeTemplateId}
+              data={ResumeData}
+              appearanceSettings={appearanceSettings}
+            />
           </div>
         </div>
       </div>
     </div>
   );
 };
+
+
+

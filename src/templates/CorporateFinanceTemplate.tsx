@@ -1,77 +1,72 @@
 import React from 'react';
-import { CVData } from '@/types/cv.types';
-import { useCVStore } from '@/store/cvStore';
+import type { ResumeTemplateProps } from '@/types/template.types';
+import { getResumeTheme } from '@/styles/resumeTheme';
 
-interface TemplateProps {
-  data: CVData;
-}
-
-export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
-  const { appearanceSettings } = useCVStore();
-
-  const textColor = appearanceSettings.bodyColor || '#333333';
-  const headingColor = appearanceSettings.headingColor || '#111827';
-  const nameColor = appearanceSettings.nameColor || '#111827';
+export function CorporateFinanceTemplate({ data, appearanceSettings }: ResumeTemplateProps) {
+  const theme = getResumeTheme(appearanceSettings, 'corporate-finance');
 
   const nameStyles: React.CSSProperties = {
-    fontSize: `${appearanceSettings.candidateNameSize}px`,
-    fontWeight: appearanceSettings.candidateNameWeight as React.CSSProperties['fontWeight'],
-    color: nameColor,
-    fontFamily: appearanceSettings.fontFamily,
+    fontSize: theme.typography.candidateNameSize,
+    fontWeight: theme.typography.isCandidateNameBold ? 'bold' : 'normal',
+    color: theme.colors.nameColor,
+    fontFamily: theme.typography.fontFamily,
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
   };
 
   const contactStyles: React.CSSProperties = {
-    fontSize: `${appearanceSettings.contactInfoSize}px`,
-    color: textColor,
-    fontFamily: appearanceSettings.fontFamily,
+    fontSize: theme.typography.contactInfoSize,
+    color: theme.colors.bodyColor,
+    fontFamily: theme.typography.fontFamily,
   };
 
   const headingStyles: React.CSSProperties = {
-    fontSize: `${appearanceSettings.sectionHeadingSize}px`,
-    fontWeight: appearanceSettings.sectionHeadingWeight as React.CSSProperties['fontWeight'],
-    color: headingColor,
-    fontFamily: appearanceSettings.fontFamily,
+    fontSize: theme.typography.sectionHeadingSize,
+    fontWeight: theme.typography.isSectionHeadingBold ? 'bold' : 'normal',
+    color: theme.colors.headingColor,
+    fontFamily: theme.typography.fontFamily,
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
   };
 
   const bodyStyles: React.CSSProperties = {
-    fontSize: `${appearanceSettings.bodyTextSize}px`,
-    color: textColor,
-    fontFamily: appearanceSettings.fontFamily,
+    fontSize: theme.typography.bodyTextSize,
+    color: theme.colors.bodyColor,
+    fontFamily: theme.typography.fontFamily,
   };
 
   const experienceStyles: React.CSSProperties = {
-    fontSize: `${appearanceSettings.experienceDescriptionSize}px`,
-    color: textColor,
-    fontFamily: appearanceSettings.fontFamily,
+    fontSize: theme.typography.experienceDescriptionSize,
+    color: theme.colors.bodyColor,
+    fontFamily: theme.typography.fontFamily,
   };
 
   const dividerStyles: React.CSSProperties = {
-    borderColor: appearanceSettings.borderColor,
-    borderTopWidth: `${appearanceSettings.borderThickness}px`,
-    opacity: appearanceSettings.borderOpacity / 100,
-    width: `${appearanceSettings.borderWidthPercent}%`,
+    borderColor: theme.colors.borderColor,
+    borderTopWidth: theme.borders.thickness,
+    borderTopStyle: 'solid',
+    opacity: theme.borders.opacity,
+    width: theme.borders.widthPercent,
     marginTop: '4px',
     marginBottom: '8px',
   };
 
   const containerStyles: React.CSSProperties = {
-    fontFamily: appearanceSettings.fontFamily,
-    paddingTop: `${appearanceSettings.marginTop || 25.4}mm`,
-    paddingBottom: `${appearanceSettings.marginBottom || 25.4}mm`,
-    paddingLeft: `${appearanceSettings.marginLeft || 25.4}mm`,
-    paddingRight: `${appearanceSettings.marginRight || 25.4}mm`,
+    fontFamily: theme.typography.fontFamily,
+    paddingTop: theme.page.paddingTop,
+    paddingBottom: theme.page.paddingBottom,
+    paddingLeft: theme.page.paddingLeft,
+    paddingRight: theme.page.paddingRight,
+    width: theme.page.width,
+    minHeight: theme.page.height,
   };
 
   return (
-    <div className="w-[210mm] min-h-[297mm] bg-white box-border shadow-lg mx-auto print:shadow-none print:w-auto print:min-h-auto print:p-0 relative" style={containerStyles}>
+    <div className="bg-white box-border shadow-lg mx-auto print:shadow-none print:w-auto print:min-h-auto print:p-0 relative" style={containerStyles}>
       
       {/* Header section */}
-      <div className="text-center mb-[20pt]">
-        <h1 style={nameStyles} className="mb-[6pt] leading-tight">
+      <div className="text-center" style={{ marginBottom: theme.spacing.headerMarginBottom }}>
+        <h1 className="leading-tight" style={{...nameStyles, marginBottom: '6pt'}}>
           {data.personalInfo.fullName || 'First Name Last Name'}
         </h1>
         <div style={contactStyles} className="leading-relaxed flex justify-center flex-wrap gap-x-2">
@@ -84,10 +79,10 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* Professional Summary */}
       {data.summary && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">Professional Profile</h2>
-          <hr style={dividerStyles} className="border-t" />
-          <div style={bodyStyles} className="text-justify leading-[1.5]">
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
+          <div style={{...bodyStyles, lineHeight: theme.typography.lineHeight}} className="text-justify">
             <p>{data.summary}</p>
           </div>
         </div>
@@ -95,10 +90,10 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* Core Competencies (Skills) */}
       {data.skills.length > 0 && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">Core Competencies</h2>
-          <hr style={dividerStyles} className="border-t" />
-          <div style={bodyStyles} className="grid grid-cols-2 gap-x-4 gap-y-2 leading-[1.4]">
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
+          <div style={{...bodyStyles, lineHeight: theme.typography.lineHeight}} className="grid grid-cols-2 gap-x-4 gap-y-2">
             {data.skills.map((skill) => (
               <div key={skill.id}>
                 <strong>{skill.category}:</strong> {skill.skills}
@@ -110,12 +105,12 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* Key Achievements */}
       {data.keyAchievements && data.keyAchievements.length > 0 && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">Key Professional Achievements</h2>
-          <hr style={dividerStyles} className="border-t" />
-          <ul style={bodyStyles} className="list-disc ml-[18pt] leading-[1.5]">
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
+          <ul style={{...bodyStyles, marginLeft: theme.spacing.bulletPaddingLeft, lineHeight: theme.typography.lineHeight}} className="list-disc">
             {data.keyAchievements.map((ach) => (
-              <li key={ach.id} className="pl-1 mb-[2pt]">{ach.description}</li>
+              <li key={ach.id} style={{ paddingLeft: '4pt', marginBottom: theme.spacing.bulletItemMarginBottom }}>{ach.description}</li>
             ))}
           </ul>
         </div>
@@ -123,12 +118,12 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* Work Experience */}
       {data.experience.length > 0 && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">Professional Experience</h2>
-          <hr style={dividerStyles} className="border-t" />
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
           {data.experience.map((exp) => (
-            <div key={exp.id} style={bodyStyles} className="mb-[12pt] leading-[1.5]">
-              <div className="flex justify-between font-bold" style={{ color: headingColor }}>
+            <div key={exp.id} style={{...bodyStyles, marginBottom: theme.spacing.itemBlockMarginBottom, lineHeight: theme.typography.lineHeight}}>
+              <div className="flex justify-between font-bold" style={{ color: theme.colors.headingColor }}>
                 <span>{exp.jobTitle}</span>
                 <span>{exp.startDate} - {exp.isCurrent ? 'Present' : exp.endDate}</span>
               </div>
@@ -137,12 +132,12 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
                 <span>{exp.location}</span>
               </div>
               {exp.responsibilities && exp.responsibilities.length > 0 && (
-                <div style={experienceStyles} className="mb-[4pt] text-justify">{exp.responsibilities.join(' ')}</div>
+                <div style={{...experienceStyles, marginBottom: '4pt'}} className="text-justify">{exp.responsibilities.join(' ')}</div>
               )}
               {exp.achievements && exp.achievements.length > 0 && (
-                <ul style={experienceStyles} className="list-disc ml-[18pt]">
+                <ul style={{...experienceStyles, marginLeft: theme.spacing.bulletPaddingLeft}} className="list-disc">
                   {exp.achievements.map((achievement, idx) => (
-                    <li key={idx} className="pl-1 mb-[2pt]">{achievement}</li>
+                    <li key={idx} style={{ paddingLeft: '4pt', marginBottom: theme.spacing.bulletItemMarginBottom }}>{achievement}</li>
                   ))}
                 </ul>
               )}
@@ -153,14 +148,14 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* Key Audit Engagements */}
       {data.auditEngagements && data.auditEngagements.length > 0 && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">Key Audit & Financial Engagements</h2>
-          <hr style={dividerStyles} className="border-t" />
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
           {data.auditEngagements.map((audit) => (
-            <div key={audit.id} style={bodyStyles} className="mb-[8pt] leading-[1.4]">
+            <div key={audit.id} style={{...bodyStyles, marginBottom: theme.spacing.itemBlockMarginBottom, lineHeight: theme.typography.lineHeight}}>
               <div className="font-bold">{audit.client} {audit.industry ? `(${audit.industry})` : ''}</div>
-              {audit.role && <div className="italic text-gray-700">{audit.role}</div>}
-              {audit.description && <div className="mt-[2pt]">{audit.description}</div>}
+              {audit.role && <div className="italic" style={{ color: theme.colors.bodyColor, opacity: 0.8 }}>{audit.role}</div>}
+              {audit.description && <div style={{ marginTop: '2pt' }}>{audit.description}</div>}
             </div>
           ))}
         </div>
@@ -168,12 +163,12 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* Education */}
       {data.education.length > 0 && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">Education</h2>
-          <hr style={dividerStyles} className="border-t" />
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
           {data.education.map((edu) => (
-            <div key={edu.id} style={bodyStyles} className="mb-[8pt] leading-[1.4]">
-              <div className="flex justify-between font-bold" style={{ color: headingColor }}>
+            <div key={edu.id} style={{...bodyStyles, marginBottom: theme.spacing.itemBlockMarginBottom, lineHeight: theme.typography.lineHeight}}>
+              <div className="flex justify-between font-bold" style={{ color: theme.colors.headingColor }}>
                 <span>{edu.degree}</span>
                 <span>{edu.startDate} - {edu.endDate || 'Present'}</span>
               </div>
@@ -188,12 +183,12 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* Professional Training */}
       {data.training && data.training.length > 0 && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">Professional Training & Certifications</h2>
-          <hr style={dividerStyles} className="border-t" />
-          <ul style={bodyStyles} className="list-disc ml-[18pt] leading-[1.4]">
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
+          <ul style={{...bodyStyles, marginLeft: theme.spacing.bulletPaddingLeft, lineHeight: theme.typography.lineHeight}} className="list-disc">
             {data.training.map((train) => (
-              <li key={train.id} className="pl-1 mb-[2pt]">
+              <li key={train.id} style={{ paddingLeft: '4pt', marginBottom: theme.spacing.bulletItemMarginBottom }}>
                 <strong>{train.name}</strong>
                 {train.institution && `, ${train.institution}`}
                 {train.year && ` (${train.year})`}
@@ -205,10 +200,10 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
       {/* References */}
       {data.references && data.references.length > 0 && (
-        <div className="mb-[16pt]">
+        <div style={{ marginBottom: theme.spacing.sectionMarginBottom }}>
           <h2 style={headingStyles} className="leading-none mb-1">References</h2>
-          <hr style={dividerStyles} className="border-t" />
-          <div style={bodyStyles} className="grid grid-cols-2 gap-4 leading-[1.4]">
+          <hr style={{...dividerStyles, marginTop: theme.spacing.dividerMarginTop, marginBottom: theme.spacing.dividerMarginBottom}} className="border-t" />
+          <div style={{...bodyStyles, lineHeight: theme.typography.lineHeight}} className="grid grid-cols-2 gap-4">
             {data.references.map((ref) => (
               <div key={ref.id}>
                 <div className="font-bold">{ref.name}</div>
@@ -222,4 +217,5 @@ export const CorporateFinanceTemplate: React.FC<TemplateProps> = ({ data }) => {
 
     </div>
   );
-};
+}
+

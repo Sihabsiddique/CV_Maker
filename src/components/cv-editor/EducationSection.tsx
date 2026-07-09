@@ -4,19 +4,19 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const EducationSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addEducation = () => {
     updateCVData({
       education: [
-        ...cvData.education,
+        ...ResumeData.education,
         { id: generateId(), degree: '', institution: '', startDate: '', endDate: '', gpa: '' }
       ]
     });
   };
 
   const updateEducation = (id: string, field: string, value: string) => {
-    const updated = cvData.education.map(item =>
+    const updated = ResumeData.education.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ education: updated });
@@ -24,7 +24,7 @@ export const EducationSection: React.FC = () => {
 
   const removeEducation = (id: string) => {
     updateCVData({
-      education: cvData.education.filter(item => item.id !== id)
+      education: ResumeData.education.filter(item => item.id !== id)
     });
   };
 
@@ -38,7 +38,7 @@ export const EducationSection: React.FC = () => {
           + Add Education
         </button>
       </div>
-      {cvData.education.map((item) => (
+      {ResumeData.education.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-2 gap-2">
           <button
             onClick={() => removeEducation(item.id)}

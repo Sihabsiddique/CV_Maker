@@ -4,19 +4,19 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const KeyAchievementsSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addAchievement = () => {
     updateCVData({
       keyAchievements: [
-        ...cvData.keyAchievements,
+        ...ResumeData.keyAchievements,
         { id: generateId(), description: '' }
       ]
     });
   };
 
   const updateAchievement = (id: string, value: string) => {
-    const updated = cvData.keyAchievements.map(item =>
+    const updated = ResumeData.keyAchievements.map(item =>
       item.id === id ? { ...item, description: value } : item
     );
     updateCVData({ keyAchievements: updated });
@@ -24,7 +24,7 @@ export const KeyAchievementsSection: React.FC = () => {
 
   const removeAchievement = (id: string) => {
     updateCVData({
-      keyAchievements: cvData.keyAchievements.filter(item => item.id !== id)
+      keyAchievements: ResumeData.keyAchievements.filter(item => item.id !== id)
     });
   };
 
@@ -38,7 +38,7 @@ export const KeyAchievementsSection: React.FC = () => {
           + Add Achievement
         </button>
       </div>
-      {cvData.keyAchievements.map((item) => (
+      {ResumeData.keyAchievements.map((item) => (
         <div key={item.id} className="relative mt-2">
           <textarea
             placeholder="Achievement description"

@@ -4,16 +4,16 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const ExtracurricularActivitiesSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addActivity = () => {
     updateCVData({
-      extracurricular: [...cvData.extracurricular, { id: generateId(), role: '', organization: '' }]
+      extracurricular: [...ResumeData.extracurricular, { id: generateId(), role: '', organization: '' }]
     });
   };
 
   const updateActivity = (id: string, field: string, value: string) => {
-    const updated = cvData.extracurricular.map(item =>
+    const updated = ResumeData.extracurricular.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ extracurricular: updated });
@@ -21,7 +21,7 @@ export const ExtracurricularActivitiesSection: React.FC = () => {
 
   const removeActivity = (id: string) => {
     updateCVData({
-      extracurricular: cvData.extracurricular.filter(item => item.id !== id)
+      extracurricular: ResumeData.extracurricular.filter(item => item.id !== id)
     });
   };
 
@@ -35,7 +35,7 @@ export const ExtracurricularActivitiesSection: React.FC = () => {
           + Add Activity
         </button>
       </div>
-      {cvData.extracurricular.map((item) => (
+      {ResumeData.extracurricular.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-2">
           <button
             onClick={() => removeActivity(item.id)}

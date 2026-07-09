@@ -4,19 +4,19 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const ResearchProjectsSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addProject = () => {
     updateCVData({
       researchProjects: [
-        ...cvData.researchProjects,
+        ...ResumeData.researchProjects,
         { id: generateId(), title: '', role: '', institution: '', description: '', year: '' }
       ]
     });
   };
 
   const updateProject = (id: string, field: string, value: string) => {
-    const updated = cvData.researchProjects.map(item =>
+    const updated = ResumeData.researchProjects.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ researchProjects: updated });
@@ -24,7 +24,7 @@ export const ResearchProjectsSection: React.FC = () => {
 
   const removeProject = (id: string) => {
     updateCVData({
-      researchProjects: cvData.researchProjects.filter(item => item.id !== id)
+      researchProjects: ResumeData.researchProjects.filter(item => item.id !== id)
     });
   };
 
@@ -38,7 +38,7 @@ export const ResearchProjectsSection: React.FC = () => {
           + Add Research Project
         </button>
       </div>
-      {cvData.researchProjects.map((item) => (
+      {ResumeData.researchProjects.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => removeProject(item.id)}

@@ -20,13 +20,16 @@ import { PublicationsSection } from './PublicationsSection';
 import { ResearchProjectsSection } from './ResearchProjectsSection';
 import { AwardsSection } from './AwardsSection';
 import { TemplateAppearanceControls } from '../cv-settings/TemplateAppearanceControls';
+import { TemplateSelector } from '../cv-settings/TemplateSelector';
+import { PresetSelector } from '../cv-settings/PresetSelector';
+import { ENABLE_DESIGN_PRESETS } from '@/config/features';
 import { ImportCVModal } from './ImportCVModal';
 import { AccordionWrapper } from './AccordionWrapper';
 import { TEMPLATES } from '@/templates/templateRegistry';
 import { ProfilePhotoUpload } from '../profile-photo/ProfilePhotoUpload';
 
 export const ProfessionalCVEditor: React.FC = () => {
-  const { cvData, updateCVData, appearanceSettings, activeTemplateId, setTemplate } = useCVStore();
+  const { ResumeData, updateCVData, appearanceSettings, activeTemplateId, setTemplate } = useCVStore();
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState<string>('profile');
 
@@ -39,7 +42,7 @@ export const ProfessionalCVEditor: React.FC = () => {
   // Initialize react-hook-form with Zod resolver
   const methods = useForm<import('@/utils/cvSchema').CVFormValues>({
     resolver: zodResolver(cvSchema) as unknown as import('react-hook-form').Resolver<import('@/utils/cvSchema').CVFormValues>,
-    defaultValues: cvData as unknown as import('@/utils/cvSchema').CVFormValues,
+    defaultValues: ResumeData as unknown as import('@/utils/cvSchema').CVFormValues,
     mode: 'onChange',
   });
 
@@ -50,10 +53,10 @@ export const ProfessionalCVEditor: React.FC = () => {
   // Sync form inputs when Zustand store changes externally (e.g. Generate Demo or CV Import)
   useEffect(() => {
     const currentValues = getValues();
-    if (JSON.stringify(currentValues) !== JSON.stringify(cvData)) {
-      reset(cvData);
+    if (JSON.stringify(currentValues) !== JSON.stringify(ResumeData)) {
+      reset(ResumeData);
     }
-  }, [cvData, reset, getValues]);
+  }, [ResumeData, reset, getValues]);
 
   // Real-time synchronization to Zustand store for instant Live HTML Preview updating
   useEffect(() => {
@@ -62,7 +65,7 @@ export const ProfessionalCVEditor: React.FC = () => {
     const subscription = watch((value) => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
-        updateCVData(value as Partial<import('@/types/cv.types').CVData>);
+        updateCVData(value as Partial<import('@/types/cv.types').ResumeData>);
       }, 500);
     });
     return () => {
@@ -249,29 +252,12 @@ export const ProfessionalCVEditor: React.FC = () => {
         </div>
         
         <div className="flex-1 overflow-y-auto p-4 md:p-6 pb-32 custom-scrollbar">
-          {/* Template Selector */}
-          <div className={`mb-6 p-4 border rounded-lg ${appearanceSettings.editorMode === 'dark' ? 'border-gray-700 bg-gray-800' : 'border-gray-200 bg-gray-50'}`}>
-            <label className="block text-xs font-bold mb-2 opacity-80">Select Template Design</label>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {Object.values(TEMPLATES).map((template) => (
-                <button
-                  key={template.id}
-                  onClick={() => setTemplate(template.id)}
-                  className={`p-3 rounded-lg border transition-all text-center flex items-center justify-center ${
-                    activeTemplateId === template.id
-                      ? 'bg-blue-50 border-blue-600 ring-1 ring-blue-600 shadow-sm'
-                      : appearanceSettings.editorMode === 'dark'
-                        ? 'bg-gray-900 border-gray-700 hover:border-gray-500'
-                        : 'bg-white border-gray-300 hover:border-blue-300 hover:bg-gray-50'
-                  }`}
-                >
-                  <span className={`text-sm font-bold ${activeTemplateId === template.id ? 'text-blue-700' : appearanceSettings.editorMode === 'dark' ? 'text-gray-200' : 'text-gray-800'}`}>
-                    {template.name}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <TemplateSelector
+            activeTemplateId={activeTemplateId}
+            editorMode={appearanceSettings.editorMode}
+            onSelectTemplate={setTemplate}
+          />
+          {ENABLE_DESIGN_PRESETS && <PresetSelector />}
 
           {supportedSections.includes('profile') && (
             <AccordionWrapper id="profile" title="1. Personal Information" isOpen={activeAccordion === 'profile'} onToggle={toggleAccordion}>

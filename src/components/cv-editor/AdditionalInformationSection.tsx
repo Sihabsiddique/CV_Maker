@@ -4,16 +4,16 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const AdditionalInformationSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addCertification = () => {
     updateCVData({
-      certifications: [...cvData.certifications, { id: generateId(), name: '' }]
+      certifications: [...ResumeData.certifications, { id: generateId(), name: '' }]
     });
   };
 
   const updateCertification = (id: string, value: string) => {
-    const updated = cvData.certifications.map(item =>
+    const updated = ResumeData.certifications.map(item =>
       item.id === id ? { ...item, name: value } : item
     );
     updateCVData({ certifications: updated });
@@ -21,13 +21,13 @@ export const AdditionalInformationSection: React.FC = () => {
 
   const removeCertification = (id: string) => {
     updateCVData({
-      certifications: cvData.certifications.filter(item => item.id !== id)
+      certifications: ResumeData.certifications.filter(item => item.id !== id)
     });
   };
 
   const updatePersonalInfo = (field: string, value: string) => {
     updateCVData({
-      personalInfo: { ...cvData.personalInfo, [field]: value }
+      personalInfo: { ...ResumeData.personalInfo, [field]: value }
     });
   };
 
@@ -43,7 +43,7 @@ export const AdditionalInformationSection: React.FC = () => {
             + Add Certification
           </button>
         </div>
-        {cvData.certifications.map((item) => (
+        {ResumeData.certifications.map((item) => (
           <div key={item.id} className="relative mt-2">
             <input
               type="text"
@@ -70,7 +70,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.fatherName || ''}
+              value={ResumeData.personalInfo.fatherName || ''}
               onChange={(e) => updatePersonalInfo('fatherName', e.target.value)}
             />
           </div>
@@ -79,7 +79,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.motherName || ''}
+              value={ResumeData.personalInfo.motherName || ''}
               onChange={(e) => updatePersonalInfo('motherName', e.target.value)}
             />
           </div>
@@ -88,7 +88,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.dateOfBirth || ''}
+              value={ResumeData.personalInfo.dateOfBirth || ''}
               onChange={(e) => updatePersonalInfo('dateOfBirth', e.target.value)}
             />
           </div>
@@ -97,7 +97,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.gender || ''}
+              value={ResumeData.personalInfo.gender || ''}
               onChange={(e) => updatePersonalInfo('gender', e.target.value)}
             />
           </div>
@@ -106,7 +106,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.maritalStatus || ''}
+              value={ResumeData.personalInfo.maritalStatus || ''}
               onChange={(e) => updatePersonalInfo('maritalStatus', e.target.value)}
             />
           </div>
@@ -115,7 +115,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.nationality || ''}
+              value={ResumeData.personalInfo.nationality || ''}
               onChange={(e) => updatePersonalInfo('nationality', e.target.value)}
             />
           </div>
@@ -124,7 +124,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.religion || ''}
+              value={ResumeData.personalInfo.religion || ''}
               onChange={(e) => updatePersonalInfo('religion', e.target.value)}
             />
           </div>
@@ -133,7 +133,7 @@ export const AdditionalInformationSection: React.FC = () => {
             <input
               type="text"
               className="w-full p-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              value={cvData.personalInfo.permanentAddress || ''}
+              value={ResumeData.personalInfo.permanentAddress || ''}
               onChange={(e) => updatePersonalInfo('permanentAddress', e.target.value)}
             />
           </div>

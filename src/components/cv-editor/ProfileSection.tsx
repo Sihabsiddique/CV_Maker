@@ -1,9 +1,9 @@
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
-import { CVData } from '@/types/cv.types';
+import { ResumeData } from '@/types/cv.types';
 
 export const ProfileSection: React.FC = () => {
-  const { register, formState: { errors } } = useFormContext<CVData>();
+  const { register, formState: { errors } } = useFormContext<ResumeData>();
   const personalErrors = errors.personalInfo;
 
   return (

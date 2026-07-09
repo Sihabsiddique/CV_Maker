@@ -4,19 +4,19 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const AwardsSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addAward = () => {
     updateCVData({
       awards: [
-        ...cvData.awards,
+        ...ResumeData.awards,
         { id: generateId(), name: '', issuer: '', year: '' }
       ]
     });
   };
 
   const updateAward = (id: string, field: string, value: string) => {
-    const updated = cvData.awards.map(item =>
+    const updated = ResumeData.awards.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ awards: updated });
@@ -24,7 +24,7 @@ export const AwardsSection: React.FC = () => {
 
   const removeAward = (id: string) => {
     updateCVData({
-      awards: cvData.awards.filter(item => item.id !== id)
+      awards: ResumeData.awards.filter(item => item.id !== id)
     });
   };
 
@@ -38,7 +38,7 @@ export const AwardsSection: React.FC = () => {
           + Add Award
         </button>
       </div>
-      {cvData.awards.map((item) => (
+      {ResumeData.awards.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => removeAward(item.id)}

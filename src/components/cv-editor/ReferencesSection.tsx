@@ -4,19 +4,19 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const ReferencesSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addReference = () => {
     updateCVData({
       references: [
-        ...cvData.references,
+        ...ResumeData.references,
         { id: generateId(), name: '', position: '', company: '', contact: '' }
       ]
     });
   };
 
   const updateReference = (id: string, field: string, value: string) => {
-    const updated = cvData.references.map(item =>
+    const updated = ResumeData.references.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ references: updated });
@@ -24,7 +24,7 @@ export const ReferencesSection: React.FC = () => {
 
   const removeReference = (id: string) => {
     updateCVData({
-      references: cvData.references.filter(item => item.id !== id)
+      references: ResumeData.references.filter(item => item.id !== id)
     });
   };
 
@@ -38,7 +38,7 @@ export const ReferencesSection: React.FC = () => {
           + Add Reference
         </button>
       </div>
-      {cvData.references.map((item) => (
+      {ResumeData.references.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => removeReference(item.id)}

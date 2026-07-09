@@ -4,16 +4,16 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const LanguagesSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addLanguage = () => {
     updateCVData({
-      languages: [...cvData.languages, { id: generateId(), name: '', fluency: '' }]
+      languages: [...ResumeData.languages, { id: generateId(), name: '', fluency: '' }]
     });
   };
 
   const updateLanguage = (id: string, field: string, value: string) => {
-    const updated = cvData.languages.map(item =>
+    const updated = ResumeData.languages.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ languages: updated });
@@ -21,7 +21,7 @@ export const LanguagesSection: React.FC = () => {
 
   const removeLanguage = (id: string) => {
     updateCVData({
-      languages: cvData.languages.filter(item => item.id !== id)
+      languages: ResumeData.languages.filter(item => item.id !== id)
     });
   };
 
@@ -35,7 +35,7 @@ export const LanguagesSection: React.FC = () => {
           + Add Language
         </button>
       </div>
-      {cvData.languages.map((item) => (
+      {ResumeData.languages.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-2">
           <button
             onClick={() => removeLanguage(item.id)}

@@ -5,9 +5,9 @@
  * safe HTML render boundaries (XSS prevention), and standard formats.
  */
 
-import { CVData } from '@/types/cv.types';
+import { ResumeData } from '@/types/cv.types';
 
-export function normalizeCVData<T extends CVData>(data: T): T {
+export function normalizeCVData<T extends ResumeData>(data: T): T {
   return {
     ...data,
     personalInfo: {

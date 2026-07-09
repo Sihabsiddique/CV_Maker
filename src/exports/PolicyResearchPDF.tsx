@@ -1,43 +1,55 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
-import { CVData, AppearanceSettings } from '@/types/cv.types';
+import { ResumeData, AppearanceSettings } from '@/types/cv.types';
+import {
+  getTypographyTokens,
+  getColorTokens,
+  getPageTokens,
+  getBorderTokens,
+  getCorporateSpacingTokens,
+} from '@/utils/design-tokens';
 
 interface PDFProps {
-  data: CVData;
+  data: ResumeData;
   settings: AppearanceSettings;
 }
 
 export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
-  const textVal = Math.round(180 * (1 - settings.textDarkness / 100));
-  const textColor = `rgb(${textVal},${textVal},${textVal})`;
-  const headingColor = settings.textDarkness === 100 ? '#000000' : textColor;
+  const typo = getTypographyTokens(settings);
+  const colors = getColorTokens(settings);
+  const page = getPageTokens(settings);
+  const border = getBorderTokens(settings);
+  const spacing = getCorporateSpacingTokens();
 
   const styles = StyleSheet.create({
     page: {
-      padding: '25.4mm',
-      fontFamily: 'Helvetica',
-      fontSize: settings.bodyTextSize,
-      color: textColor,
-      lineHeight: 1.5,
+      paddingTop: page.paddingTop,
+      paddingBottom: page.paddingBottom,
+      paddingLeft: page.paddingLeft,
+      paddingRight: page.paddingRight,
+      fontFamily: typo.fontFamily,
+      fontSize: typo.bodyTextSize,
+      color: colors.bodyColor,
+      lineHeight: spacing.lineHeight,
     },
     header: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'flex-start',
-      marginBottom: 20,
+      marginBottom: spacing.headerMarginBottom,
     },
     headerText: {
       flex: 1,
     },
     name: {
-      fontSize: settings.candidateNameSize,
-      fontFamily: 'Helvetica-Bold',
-      color: headingColor,
+      fontSize: typo.candidateNameSize,
+      fontFamily: typo.isCandidateNameBold ? typo.fontFamilyBold : typo.fontFamily,
+      color: colors.nameColor,
       marginBottom: 4,
     },
     contact: {
-      fontSize: settings.contactInfoSize,
-      color: textColor,
+      fontSize: typo.contactInfoSize,
+      color: colors.bodyColor,
     },
     photo: {
       width: 100,
@@ -45,47 +57,46 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
       objectFit: 'cover',
       marginLeft: 20,
     },
-    // ... rest of existing styles
     section: {
-      marginBottom: 16,
+      marginBottom: spacing.sectionMarginBottom,
     },
     sectionTitle: {
-      fontSize: settings.sectionHeadingSize,
-      fontFamily: 'Helvetica-Bold',
+      fontSize: typo.sectionHeadingSize,
+      fontFamily: typo.isSectionHeadingBold ? typo.fontFamilyBold : typo.fontFamily,
       textTransform: 'uppercase',
-      color: headingColor,
-      borderBottomWidth: settings.borderThickness,
-      borderBottomColor: settings.borderColor,
+      color: colors.headingColor,
+      borderBottomWidth: border.thickness,
+      borderBottomColor: border.color,
       paddingBottom: 4,
       marginBottom: 8,
     },
     summary: {
-      fontSize: settings.bodyTextSize,
+      fontSize: typo.bodyTextSize,
       textAlign: 'justify',
-      color: textColor,
+      color: colors.bodyColor,
     },
     row: {
       flexDirection: 'row',
       justifyContent: 'space-between',
     },
     bold: {
-      fontFamily: 'Helvetica-Bold',
+      fontFamily: typo.fontFamilyBold,
     },
     italic: {
-      fontFamily: 'Helvetica-Oblique',
+      fontFamily: typo.fontFamilyItalic,
     },
     bulletItem: {
       flexDirection: 'row',
-      marginBottom: 2,
-      paddingLeft: 18,
+      marginBottom: spacing.bulletItemMarginBottom,
+      paddingLeft: spacing.bulletPaddingLeft,
     },
     bulletPoint: {
-      width: 10,
+      width: spacing.bulletPointWidth,
     },
     experienceBulletText: {
       flex: 1,
-      fontSize: settings.experienceDescriptionSize,
-      color: textColor,
+      fontSize: typo.experienceDescriptionSize,
+      color: colors.bodyColor,
     },
     grid: {
       flexDirection: 'row',
@@ -104,7 +115,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerText}>
-            <Text style={[styles.name, { fontWeight: parseInt(settings.candidateNameWeight) }]}>
+            <Text style={styles.name}>
               {data.personalInfo.fullName || 'First Name Last Name'}
             </Text>
             <View style={styles.contact}>
@@ -122,7 +133,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Profile */}
         {data.summary && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Profile</Text>
+            <Text style={styles.sectionTitle}>Profile</Text>
             <Text style={styles.summary}>{data.summary}</Text>
           </View>
         )}
@@ -130,7 +141,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Education */}
         {data.education.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Education</Text>
+            <Text style={styles.sectionTitle}>Education</Text>
             {data.education.map((edu) => (
               <View key={edu.id} style={{ marginBottom: 8 }} wrap={false}>
                 <View style={styles.row}>
@@ -147,9 +158,9 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Research Experience */}
         {data.researchProjects && data.researchProjects.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Research Experience</Text>
+            <Text style={styles.sectionTitle}>Research Experience</Text>
             {data.researchProjects.map((proj) => (
-              <View key={proj.id} style={{ marginBottom: 12 }} wrap={false}>
+              <View key={proj.id} style={{ marginBottom: spacing.itemBlockMarginBottom }} wrap={false}>
                 <View style={styles.row}>
                   <Text style={styles.bold}>{proj.title}</Text>
                   <Text style={styles.bold}>{proj.year}</Text>
@@ -164,7 +175,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Publications */}
         {data.publications && data.publications.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Selected Publications</Text>
+            <Text style={styles.sectionTitle}>Selected Publications</Text>
             {data.publications.map((pub, idx) => (
               <View key={pub.id} style={styles.bulletItem} wrap={false}>
                 <Text style={styles.bulletPoint}>{idx + 1}.</Text>
@@ -183,9 +194,9 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Professional Experience */}
         {data.experience.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Experience</Text>
+            <Text style={styles.sectionTitle}>Professional Experience</Text>
             {data.experience.map((exp) => (
-              <View key={exp.id} style={{ marginBottom: 12 }} wrap={false}>
+              <View key={exp.id} style={{ marginBottom: spacing.itemBlockMarginBottom }} wrap={false}>
                 <View style={styles.row}>
                   <Text style={styles.bold}>{exp.jobTitle}</Text>
                   <Text style={styles.bold}>{exp.startDate} - {exp.isCurrent ? 'Present' : exp.endDate}</Text>
@@ -215,7 +226,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Awards & Honors */}
         {data.awards && data.awards.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Awards & Honors</Text>
+            <Text style={styles.sectionTitle}>Awards & Honors</Text>
             {data.awards.map((award) => (
               <View key={award.id} style={styles.bulletItem}>
                 <Text style={styles.bulletPoint}>•</Text>
@@ -230,7 +241,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Core Competencies */}
         {data.skills.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Core Competencies</Text>
+            <Text style={styles.sectionTitle}>Core Competencies</Text>
             <View style={styles.grid}>
               {data.skills.map((skill) => (
                 <View key={skill.id} style={styles.gridCol}>
@@ -244,7 +255,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Languages */}
         {data.languages.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Languages</Text>
+            <Text style={styles.sectionTitle}>Languages</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
               {data.languages.map((lang, idx) => (
                 <Text key={lang.id}>
@@ -258,7 +269,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Certifications */}
         {data.certifications.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Certifications</Text>
+            <Text style={styles.sectionTitle}>Certifications</Text>
             {data.certifications.map((cert) => (
               <View key={cert.id} style={styles.bulletItem}>
                 <Text style={styles.bulletPoint}>•</Text>
@@ -271,7 +282,7 @@ export const PolicyResearchPDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* References */}
         {data.references && data.references.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>References</Text>
+            <Text style={styles.sectionTitle}>References</Text>
             <View style={styles.grid}>
               {data.references.map((ref) => (
                 <View key={ref.id} style={styles.gridCol}>

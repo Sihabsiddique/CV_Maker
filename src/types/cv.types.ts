@@ -117,7 +117,7 @@ export interface Award {
   year: string;
 }
 
-export interface CVData {
+export interface ResumeData {
   personalInfo: CandidateProfile; // Match store state keys for simplicity, but typed as CandidateProfile
   summary: string;
   skills: Competency[];
@@ -138,7 +138,8 @@ export interface CVData {
   profilePhoto?: ProfilePhoto | null;
 }
 
-export const initialCVData: CVData = {
+
+export const initialResumeData: ResumeData = {
   personalInfo: {
     fullName: 'Ahmed Rahman',
     address: 'House 12, Road 5, Dhanmondi, Dhaka',
@@ -283,6 +284,14 @@ export interface AppearanceSettings {
   marginBottom: number;
   marginLeft: number;
   marginRight: number;
+
+  // Design Presets Integration
+  dividerColor?: string;
+  sectionGap?: number;
+  paragraphGap?: number;
+  lineHeight?: number;
+  iconSize?: number;
+  headerLayout?: 'standard' | 'centered' | 'two-column' | 'compact';
 }
 
 export const initialAppearanceSettings: AppearanceSettings = {
@@ -314,4 +323,13 @@ export const initialAppearanceSettings: AppearanceSettings = {
   marginBottom: 25.4,
   marginLeft: 25.4,
   marginRight: 25.4,
+
+  // Defaults matching DefaultPreset
+  dividerColor: '#e2e8f0',
+  sectionGap: 16,
+  paragraphGap: 12,
+  lineHeight: 1.5,
+  iconSize: 12,
+  headerLayout: 'centered',
 };
+

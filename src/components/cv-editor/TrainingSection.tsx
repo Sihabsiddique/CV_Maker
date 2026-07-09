@@ -4,19 +4,19 @@ import { useCVStore } from '@/store/cvStore';
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
 export const TrainingSection: React.FC = () => {
-  const { cvData, updateCVData } = useCVStore();
+  const { ResumeData, updateCVData } = useCVStore();
 
   const addTraining = () => {
     updateCVData({
       training: [
-        ...cvData.training,
+        ...ResumeData.training,
         { id: generateId(), name: '', institution: '', year: '' }
       ]
     });
   };
 
   const updateTraining = (id: string, field: string, value: string) => {
-    const updated = cvData.training.map(item =>
+    const updated = ResumeData.training.map(item =>
       item.id === id ? { ...item, [field]: value } : item
     );
     updateCVData({ training: updated });
@@ -24,7 +24,7 @@ export const TrainingSection: React.FC = () => {
 
   const removeTraining = (id: string) => {
     updateCVData({
-      training: cvData.training.filter(item => item.id !== id)
+      training: ResumeData.training.filter(item => item.id !== id)
     });
   };
 
@@ -38,7 +38,7 @@ export const TrainingSection: React.FC = () => {
           + Add Training
         </button>
       </div>
-      {cvData.training.map((item) => (
+      {ResumeData.training.map((item) => (
         <div key={item.id} className="p-4 bg-gray-50 border border-gray-200 rounded relative grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => removeTraining(item.id)}

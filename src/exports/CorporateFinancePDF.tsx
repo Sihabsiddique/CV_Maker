@@ -1,91 +1,103 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
-import { CVData, AppearanceSettings } from '@/types/cv.types';
+import { ResumeData, AppearanceSettings } from '@/types/cv.types';
+import {
+  getTypographyTokens,
+  getColorTokens,
+  getPageTokens,
+  getBorderTokens,
+  getCorporateSpacingTokens,
+} from '@/utils/design-tokens';
 
 interface PDFProps {
-  data: CVData;
+  data: ResumeData;
   settings: AppearanceSettings;
 }
 
 export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
-  const textVal = Math.round(180 * (1 - settings.textDarkness / 100));
-  const textColor = `rgb(${textVal},${textVal},${textVal})`;
-  const headingColor = settings.textDarkness === 100 ? '#111827' : textColor;
+  const typo = getTypographyTokens(settings);
+  const colors = getColorTokens(settings);
+  const page = getPageTokens(settings);
+  const border = getBorderTokens(settings);
+  const spacing = getCorporateSpacingTokens();
 
   const styles = StyleSheet.create({
     page: {
-      padding: '25.4mm',
-      fontFamily: 'Helvetica',
-      fontSize: settings.bodyTextSize,
-      color: textColor,
-      lineHeight: 1.5,
+      paddingTop: page.paddingTop,
+      paddingBottom: page.paddingBottom,
+      paddingLeft: page.paddingLeft,
+      paddingRight: page.paddingRight,
+      fontFamily: typo.fontFamily,
+      fontSize: typo.bodyTextSize,
+      color: colors.bodyColor,
+      lineHeight: spacing.lineHeight,
     },
     header: {
       textAlign: 'center',
-      marginBottom: 20,
+      marginBottom: spacing.headerMarginBottom,
     },
     name: {
-      fontSize: settings.candidateNameSize,
-      fontFamily: 'Helvetica-Bold',
-      color: headingColor,
+      fontSize: typo.candidateNameSize,
+      fontFamily: typo.isCandidateNameBold ? typo.fontFamilyBold : typo.fontFamily,
+      color: colors.nameColor,
       textTransform: 'uppercase',
       letterSpacing: 1.5,
       marginBottom: 6,
     },
     contact: {
-      fontSize: settings.contactInfoSize,
-      color: textColor,
+      fontSize: typo.contactInfoSize,
+      color: colors.bodyColor,
       flexDirection: 'row',
       justifyContent: 'center',
       flexWrap: 'wrap',
     },
     divider: {
-      borderBottomWidth: settings.borderThickness,
-      borderBottomColor: settings.borderColor,
-      opacity: settings.borderOpacity / 100,
-      width: `${settings.borderWidthPercent}%`,
-      marginTop: 4,
-      marginBottom: 8,
+      borderBottomWidth: border.thickness,
+      borderBottomColor: border.color,
+      opacity: border.opacity,
+      width: border.widthPercent,
+      marginTop: spacing.dividerMarginTop,
+      marginBottom: spacing.dividerMarginBottom,
     },
     section: {
-      marginBottom: 16,
+      marginBottom: spacing.sectionMarginBottom,
     },
     sectionTitle: {
-      fontSize: settings.sectionHeadingSize,
-      fontFamily: 'Helvetica-Bold',
+      fontSize: typo.sectionHeadingSize,
+      fontFamily: typo.isSectionHeadingBold ? typo.fontFamilyBold : typo.fontFamily,
       textTransform: 'uppercase',
       letterSpacing: 1.5,
-      color: headingColor,
+      color: colors.headingColor,
       marginBottom: 1,
     },
     summary: {
-      fontSize: settings.bodyTextSize,
+      fontSize: typo.bodyTextSize,
       textAlign: 'justify',
-      color: textColor,
+      color: colors.bodyColor,
     },
     row: {
       flexDirection: 'row',
       justifyContent: 'space-between',
     },
     bold: {
-      fontFamily: 'Helvetica-Bold',
-      color: headingColor,
+      fontFamily: typo.fontFamilyBold,
+      color: colors.headingColor,
     },
     italic: {
-      fontFamily: 'Helvetica-Oblique',
+      fontFamily: typo.fontFamilyItalic,
     },
     bulletItem: {
       flexDirection: 'row',
-      marginBottom: 2,
-      paddingLeft: 18,
+      marginBottom: spacing.bulletItemMarginBottom,
+      paddingLeft: spacing.bulletPaddingLeft,
     },
     bulletPoint: {
-      width: 10,
+      width: spacing.bulletPointWidth,
     },
     experienceBulletText: {
       flex: 1,
-      fontSize: settings.experienceDescriptionSize,
-      color: textColor,
+      fontSize: typo.experienceDescriptionSize,
+      color: colors.bodyColor,
     },
     grid: {
       flexDirection: 'row',
@@ -103,7 +115,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.name, { fontWeight: parseInt(settings.candidateNameWeight) }]}>
+          <Text style={styles.name}>
             {data.personalInfo.fullName || 'First Name Last Name'}
           </Text>
           <View style={styles.contact}>
@@ -117,7 +129,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Profile */}
         {data.summary && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Profile</Text>
+            <Text style={styles.sectionTitle}>Professional Profile</Text>
             <View style={styles.divider} />
             <Text style={styles.summary}>{data.summary}</Text>
           </View>
@@ -126,7 +138,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Core Competencies */}
         {data.skills.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Core Competencies</Text>
+            <Text style={styles.sectionTitle}>Core Competencies</Text>
             <View style={styles.divider} />
             <View style={styles.grid}>
               {data.skills.map((skill) => (
@@ -141,7 +153,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Key Achievements */}
         {data.keyAchievements && data.keyAchievements.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Key Professional Achievements</Text>
+            <Text style={styles.sectionTitle}>Key Professional Achievements</Text>
             <View style={styles.divider} />
             {data.keyAchievements.map((ach) => (
               <View key={ach.id} style={styles.bulletItem}>
@@ -155,10 +167,10 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Work Experience */}
         {data.experience.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Experience</Text>
+            <Text style={styles.sectionTitle}>Professional Experience</Text>
             <View style={styles.divider} />
             {data.experience.map((exp) => (
-              <View key={exp.id} style={{ marginBottom: 12 }} wrap={false}>
+              <View key={exp.id} style={{ marginBottom: spacing.itemBlockMarginBottom }} wrap={false}>
                 <View style={styles.row}>
                   <Text style={styles.bold}>{exp.jobTitle}</Text>
                   <Text style={styles.bold}>{exp.startDate} - {exp.isCurrent ? 'Present' : exp.endDate}</Text>
@@ -168,7 +180,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
                   <Text style={styles.italic}>{exp.location}</Text>
                 </View>
                 {exp.responsibilities && exp.responsibilities.length > 0 && (
-                  <Text style={{ textAlign: 'justify', marginBottom: 4, fontSize: settings.experienceDescriptionSize }}>
+                  <Text style={{ textAlign: 'justify', marginBottom: 4, fontSize: typo.experienceDescriptionSize }}>
                     {exp.responsibilities.join(' ')}
                   </Text>
                 )}
@@ -186,7 +198,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Key Audit Engagements */}
         {data.auditEngagements && data.auditEngagements.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Key Audit & Financial Engagements</Text>
+            <Text style={styles.sectionTitle}>Key Audit & Financial Engagements</Text>
             <View style={styles.divider} />
             {data.auditEngagements.map((audit) => (
               <View key={audit.id} style={{ marginBottom: 8 }} wrap={false}>
@@ -201,7 +213,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Education */}
         {data.education.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Education</Text>
+            <Text style={styles.sectionTitle}>Education</Text>
             <View style={styles.divider} />
             {data.education.map((edu) => (
               <View key={edu.id} style={{ marginBottom: 8 }}>
@@ -221,7 +233,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* Professional Training */}
         {data.training && data.training.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>Professional Training & Certifications</Text>
+            <Text style={styles.sectionTitle}>Professional Training & Certifications</Text>
             <View style={styles.divider} />
             {data.training.map((train) => (
               <View key={train.id} style={styles.bulletItem}>
@@ -239,7 +251,7 @@ export const CorporateFinancePDF: React.FC<PDFProps> = ({ data, settings }) => {
         {/* References */}
         {data.references && data.references.length > 0 && (
           <View style={styles.section} wrap={false}>
-            <Text style={[styles.sectionTitle, { fontWeight: parseInt(settings.sectionHeadingWeight) }]}>References</Text>
+            <Text style={styles.sectionTitle}>References</Text>
             <View style={styles.divider} />
             <View style={styles.grid}>
               {data.references.map((ref) => (

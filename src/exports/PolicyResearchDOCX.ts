@@ -1,5 +1,5 @@
 import { Document, Paragraph, TextRun, BorderStyle, AlignmentType, WidthType, Table, TableRow, TableCell, ImageRun } from 'docx';
-import { CVData, AppearanceSettings } from '@/types/cv.types';
+import { ResumeData, AppearanceSettings } from '@/types/cv.types';
 
 const getBorderHexColor = (colorHex: string, opacity: number): string => {
   const cleanHex = colorHex.replace('#', '');
@@ -23,10 +23,10 @@ const getTextHexColor = (darkness: number): string => {
   return `${hex}${hex}${hex}`;
 };
 
-export const generatePolicyResearchDocx = (data: CVData, settings: AppearanceSettings): Document => {
+export const generatePolicyResearchDocx = (data: ResumeData, settings: AppearanceSettings): Document => {
   const FONT = settings.fontFamily || 'Arial'; 
-  const COLOR_TEXT = getTextHexColor(settings.textDarkness);
-  const COLOR_HEADING = settings.textDarkness === 100 ? '000000' : COLOR_TEXT;
+  const COLOR_TEXT = settings.bodyColor ? settings.bodyColor.replace('#', '') : getTextHexColor(settings.textDarkness);
+  const COLOR_HEADING = settings.headingColor ? settings.headingColor.replace('#', '') : (settings.textDarkness === 100 ? '000000' : COLOR_TEXT);
 
   const sizeName = Math.round(settings.candidateNameSize * 1.5);
   const sizeContact = Math.round(settings.contactInfoSize * 1.5);
