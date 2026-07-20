@@ -23,7 +23,7 @@ const getTextHexColor = (darkness: number): string => {
   return `${hex}${hex}${hex}`;
 };
 
-export const generatePolicyResearchDocx = (data: ResumeData, settings: AppearanceSettings): Document => {
+export const generateModernDocx = (data: ResumeData, settings: AppearanceSettings): Document => {
   const FONT = settings.fontFamily || 'Arial'; 
   const COLOR_TEXT = settings.bodyColor ? settings.bodyColor.replace('#', '') : getTextHexColor(settings.textDarkness);
   const COLOR_HEADING = settings.headingColor ? settings.headingColor.replace('#', '') : (settings.textDarkness === 100 ? '000000' : COLOR_TEXT);

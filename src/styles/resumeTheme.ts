@@ -1,4 +1,5 @@
 import { AppearanceSettings } from '@/types/cv.types';
+import type { TemplateId } from '@/types/template.types';
 import { getPDFFontFamily, getPDFFontBold, getPDFFontItalic, getPDFFontBoldItalic } from '@/utils/design-tokens';
 
 /**
@@ -58,11 +59,11 @@ export interface ResumeTheme {
   };
 }
 
-export const getResumeTheme = (settings: AppearanceSettings, templateId: string): ResumeTheme => {
+export const getResumeTheme = (settings: AppearanceSettings, templateId: TemplateId): ResumeTheme => {
   const baseFont = getPDFFontFamily(settings.fontFamily);
-  
-  // Base spacing profile depending on template
-  const isExecutive = templateId === 'executive' || templateId === 'government-formal';
+
+  // Executive uses a tighter vertical rhythm than the other templates.
+  const isExecutive = templateId === 'executive';
   
   return {
     page: {

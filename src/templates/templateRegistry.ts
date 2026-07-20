@@ -1,6 +1,4 @@
 import { generateDocx } from '@/exports/docxExporter';
-import { generateCorporateFinanceDocx } from '@/exports/CorporateFinanceDOCX';
-import { generatePolicyResearchDocx } from '@/exports/PolicyResearchDOCX';
 import type { TemplateDefinition, TemplateId, TemplateMetadata } from '@/types/template.types';
 import { DEFAULT_TEMPLATE_ID, isTemplateId, normalizeTemplateId } from './templateIds';
 import { ExecutiveTemplate } from './executive/ExecutiveTemplate';
@@ -8,9 +6,11 @@ import { ExecutivePDF } from './executive/ExecutivePDF';
 import { executiveMetadata } from './executive/metadata';
 import { ModernTemplate } from './modern/ModernTemplate';
 import { ModernPDF } from './modern/ModernPDF';
+import { generateModernDocx } from './modern/ModernDOCX';
 import { modernMetadata } from './modern/metadata';
 import { CorporateTemplate } from './corporate/CorporateTemplate';
 import { CorporatePDF } from './corporate/CorporatePDF';
+import { generateCorporateDocx } from './corporate/CorporateDOCX';
 import { corporateMetadata } from './corporate/metadata';
 import { GovernmentTemplate } from './government/GovernmentTemplate';
 import { GovernmentPDF } from './government/GovernmentPDF';
@@ -31,13 +31,13 @@ export const templates: Record<TemplateId, TemplateDefinition> = {
     metadata: modernMetadata,
     Template: ModernTemplate,
     PDFTemplate: ModernPDF,
-    generateDocx: generatePolicyResearchDocx,
+    generateDocx: generateModernDocx,
   },
   corporate: {
     metadata: corporateMetadata,
     Template: CorporateTemplate,
     PDFTemplate: CorporatePDF,
-    generateDocx: generateCorporateFinanceDocx,
+    generateDocx: generateCorporateDocx,
   },
   government: {
     metadata: governmentMetadata,

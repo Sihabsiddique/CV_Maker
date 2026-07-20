@@ -2,11 +2,9 @@ import type { AppearanceSettings, ResumeData } from '@/types/cv.types';
 import { getResumeTheme } from '@/styles/resumeTheme';
 
 export const MODERN_RESEARCH_BLUE = '#2f76a8';
-export const MODERN_RESEARCH_TEXT = '#111111';
 export const MODERN_RESEARCH_MUTED = '#315f7d';
 export const MODERN_RESEARCH_LINE = '#6fa0bd';
 export const MODERN_RESEARCH_PHOTO_SIZE = 92;
-export const MODERN_RESEARCH_PAGE_WIDTH_PX = 794;
 
 export const modernResearchThumbnailClassName = 'bg-white border-[#2f76a8] text-[#111111]';
 
