@@ -1,19 +1,45 @@
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
 import type { ResumeTemplateProps } from '@/types/template.types';
-import {
-  getTypographyTokens,
-  getColorTokens,
-  getPageTokens,
-  getBorderTokens,
-  getCorporateSpacingTokens,
-} from '@/utils/design-tokens';
+import { getResumeTheme } from '@/styles/resumeTheme';
 
 export function CorporatePDF({ data, appearanceSettings: settings }: ResumeTemplateProps) {
-  const typo = getTypographyTokens(settings);
-  const colors = getColorTokens(settings);
-  const page = getPageTokens(settings);
-  const border = getBorderTokens(settings);
-  const spacing = getCorporateSpacingTokens();
+  // Single source of truth: all measurements/typography/colors derive from getResumeTheme.
+  const theme = getResumeTheme(settings, 'corporate');
+  const typo = {
+    fontFamily: theme.typography.fontFamily,
+    fontFamilyBold: theme.typography.fontFamilyBold,
+    fontFamilyItalic: theme.typography.fontFamilyItalic,
+    candidateNameSize: theme.typography.candidateNameSize,
+    contactInfoSize: theme.typography.contactInfoSize,
+    sectionHeadingSize: theme.typography.sectionHeadingSize,
+    bodyTextSize: theme.typography.bodyTextSize,
+    experienceDescriptionSize: theme.typography.experienceDescriptionSize,
+    isCandidateNameBold: theme.typography.isCandidateNameBold,
+    isSectionHeadingBold: theme.typography.isSectionHeadingBold,
+  };
+  const colors = {
+    nameColor: theme.colors.nameColor,
+    headingColor: theme.colors.headingColor,
+    bodyColor: theme.colors.bodyColor,
+  };
+  const page = theme.page;
+  const border = {
+    thickness: theme.borders.rawThickness,
+    color: theme.colors.borderColor,
+    opacity: theme.borders.opacity,
+    widthPercent: theme.borders.widthPercent,
+  };
+  const spacing = {
+    headerMarginBottom: theme.spacing.headerMarginBottom,
+    sectionMarginBottom: theme.spacing.sectionMarginBottom,
+    itemBlockMarginBottom: theme.spacing.itemBlockMarginBottom,
+    dividerMarginTop: theme.spacing.dividerMarginTop,
+    dividerMarginBottom: theme.spacing.dividerMarginBottom,
+    bulletPaddingLeft: theme.spacing.bulletPaddingLeft,
+    bulletPointWidth: theme.spacing.bulletPointWidth,
+    bulletItemMarginBottom: theme.spacing.bulletItemMarginBottom,
+    lineHeight: theme.typography.lineHeight,
+  };
 
   const styles = StyleSheet.create({
     page: {

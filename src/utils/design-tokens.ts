@@ -1,16 +1,15 @@
 /**
- * Shared Design Tokens for CV Preview and PDF Export
+ * PDF Font-Family Mapping
  *
- * This module is the Single Source of Truth for all visual styling values
- * consumed by both the HTML Live Preview templates and @react-pdf/renderer
- * PDF export components.
+ * The single remaining responsibility of this module: map CSS font-family
+ * strings to the @react-pdf/renderer built-in fonts (Courier, Helvetica,
+ * Times-Roman and their Bold/Oblique variants). All measurement, spacing,
+ * colour and typography tokens now live in `@/styles/resumeTheme` — the
+ * single source of truth consumed by HTML preview, PDF and DOCX.
  *
- * RULE: Never hardcode font sizes, colors, margins, or spacing values
- * directly in template or PDF exporter files. Always derive them from
- * these token functions.
+ * These helpers are consumed by `resumeTheme.ts` (and, after the IR
+ * migration, by the PDF adapter).
  */
-
-import { AppearanceSettings } from '@/types/cv.types';
 
 // ---------------------------------------------------------------------------
 // Font Family Mapping
@@ -98,163 +97,3 @@ export const getPDFFontBoldItalic = (baseFamily: string): string => {
     default:            return 'Helvetica-BoldOblique';
   }
 };
-
-// ---------------------------------------------------------------------------
-// Typography Tokens
-// ---------------------------------------------------------------------------
-
-export interface TypographyTokens {
-  /** @react-pdf/renderer base font family */
-  fontFamily: string;
-  /** Bold variant of the base font */
-  fontFamilyBold: string;
-  /** Italic variant of the base font */
-  fontFamilyItalic: string;
-
-  /** Font sizes in pt (same numeric values the Preview uses in px at 96 DPI) */
-  candidateNameSize: number;
-  contactInfoSize: number;
-  sectionHeadingSize: number;
-  bodyTextSize: number;
-  experienceDescriptionSize: number;
-
-  /** Whether heading/name should use the Bold font variant */
-  isCandidateNameBold: boolean;
-  isSectionHeadingBold: boolean;
-}
-
-export const getTypographyTokens = (settings: AppearanceSettings): TypographyTokens => {
-  const base = getPDFFontFamily(settings.fontFamily);
-
-  return {
-    fontFamily: base,
-    fontFamilyBold: getPDFFontBold(base),
-    fontFamilyItalic: getPDFFontItalic(base),
-
-    candidateNameSize: settings.candidateNameSize,
-    contactInfoSize: settings.contactInfoSize,
-    sectionHeadingSize: settings.sectionHeadingSize,
-    bodyTextSize: settings.bodyTextSize,
-    experienceDescriptionSize: settings.experienceDescriptionSize,
-
-    isCandidateNameBold: parseInt(settings.candidateNameWeight) >= 600,
-    isSectionHeadingBold: parseInt(settings.sectionHeadingWeight) >= 600,
-  };
-};
-
-// ---------------------------------------------------------------------------
-// Color Tokens
-// ---------------------------------------------------------------------------
-
-export interface ColorTokens {
-  /** Candidate name color */
-  nameColor: string;
-  /** Section heading color */
-  headingColor: string;
-  /** Body text color */
-  bodyColor: string;
-  /** Border/divider color */
-  borderColor: string;
-  /** Border opacity 0–100 */
-  borderOpacity: number;
-}
-
-export const getColorTokens = (settings: AppearanceSettings): ColorTokens => ({
-  nameColor: settings.nameColor || '#000000',
-  headingColor: settings.headingColor || '#000000',
-  bodyColor: settings.bodyColor || '#000000',
-  borderColor: settings.borderColor || '#000000',
-  borderOpacity: settings.borderOpacity,
-});
-
-// ---------------------------------------------------------------------------
-// Spacing Tokens (in pt — @react-pdf/renderer default unit)
-// ---------------------------------------------------------------------------
-
-export interface SpacingTokens {
-  /** Header section bottom margin */
-  headerMarginBottom: number;
-  /** Section bottom margin */
-  sectionMarginBottom: number;
-  /** Item block bottom margin (e.g., per experience entry) */
-  itemBlockMarginBottom: number;
-  /** Divider top margin */
-  dividerMarginTop: number;
-  /** Divider bottom margin */
-  dividerMarginBottom: number;
-  /** Bullet item left padding */
-  bulletPaddingLeft: number;
-  /** Bullet point character width */
-  bulletPointWidth: number;
-  /** Bullet item bottom margin */
-  bulletItemMarginBottom: number;
-  /** Line height for body text */
-  lineHeight: number;
-}
-
-/**
- * Executive template spacing — tighter, professional
- */
-export const getExecutiveSpacingTokens = (): SpacingTokens => ({
-  headerMarginBottom: 18,
-  sectionMarginBottom: 12,
-  itemBlockMarginBottom: 12,
-  dividerMarginTop: 8,
-  dividerMarginBottom: 8,
-  bulletPaddingLeft: 18,
-  bulletPointWidth: 10,
-  bulletItemMarginBottom: 2,
-  lineHeight: 1.4,
-});
-
-/**
- * Prestige (Finance) / Horizon (Research) template spacing — slightly more open
- */
-export const getCorporateSpacingTokens = (): SpacingTokens => ({
-  headerMarginBottom: 20,
-  sectionMarginBottom: 16,
-  itemBlockMarginBottom: 12,
-  dividerMarginTop: 4,
-  dividerMarginBottom: 8,
-  bulletPaddingLeft: 18,
-  bulletPointWidth: 10,
-  bulletItemMarginBottom: 2,
-  lineHeight: 1.5,
-});
-
-// ---------------------------------------------------------------------------
-// Page / Margin Tokens
-// ---------------------------------------------------------------------------
-
-export interface PageTokens {
-  /** Page padding values in mm (string format for @react-pdf) */
-  paddingTop: string;
-  paddingBottom: string;
-  paddingLeft: string;
-  paddingRight: string;
-}
-
-export const getPageTokens = (settings: AppearanceSettings): PageTokens => ({
-  paddingTop: `${settings.marginTop || 25.4}mm`,
-  paddingBottom: `${settings.marginBottom || 25.4}mm`,
-  paddingLeft: `${settings.marginLeft || 25.4}mm`,
-  paddingRight: `${settings.marginRight || 25.4}mm`,
-});
-
-// ---------------------------------------------------------------------------
-// Border / Divider Tokens
-// ---------------------------------------------------------------------------
-
-export interface BorderTokens {
-  thickness: number;
-  color: string;
-  opacity: number;
-  widthPercent: string;
-}
-
-export const getBorderTokens = (settings: AppearanceSettings): BorderTokens => ({
-  thickness: settings.borderThickness,
-  color: settings.borderColor,
-  opacity: settings.borderOpacity / 100,
-  widthPercent: `${settings.borderWidthPercent}%`,
-});
