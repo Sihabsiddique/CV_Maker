@@ -3,7 +3,7 @@ import { governmentThumbnailClassName } from './styles';
 
 export const governmentMetadata: TemplateMetadata = {
   id: 'government',
-  name: 'Government Formal',
+  name: 'Modern Formal',
   category: 'Government',
   description: 'Structured public-sector format with formal personal information blocks.',
   theme: 'public-sector',

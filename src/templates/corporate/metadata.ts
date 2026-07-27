@@ -3,7 +3,7 @@ import { corporateThumbnailClassName } from './styles';
 
 export const corporateMetadata: TemplateMetadata = {
   id: 'corporate',
-  name: 'Corporate Finance',
+  name: 'Tech ATS Two',
   category: 'Corporate',
   description: 'Boardroom-ready layout for finance, audit, and consulting profiles.',
   theme: 'formal',

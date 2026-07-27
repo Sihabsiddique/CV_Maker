@@ -3,7 +3,7 @@ import { modernThumbnailClassName } from './styles';
 
 export const modernMetadata: TemplateMetadata = {
   id: 'modern',
-  name: 'Modern Research',
+  name: 'Corporate',
   category: 'Modern',
   description: 'Contemporary academic layout with photo support and compact sections.',
   theme: 'contemporary',

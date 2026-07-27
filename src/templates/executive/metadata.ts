@@ -3,7 +3,7 @@ import { executiveThumbnailClassName } from './styles';
 
 export const executiveMetadata: TemplateMetadata = {
   id: 'executive',
-  name: 'Executive Professional',
+  name: 'Tech ATS',
   category: 'Executive',
   description: 'Classic leadership-focused layout with formal section hierarchy.',
   theme: 'classic',
